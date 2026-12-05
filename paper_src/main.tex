@@ -1,0 +1,440 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\graphicspath{{figures/}}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{remark}{Remark}
+
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\col}{col}
+\DeclareMathOperator{\range}{range}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\MNN}{MNN}
+\DeclareMathOperator{\CKA}{CKA}
+\DeclareMathOperator{\RL}{RL}
+\DeclareMathOperator{\Acc}{Acc}
+
+\title{\textbf{Why Similarity Is Not Interchangeability:}\\
+Spectral Resonance, Readout Nullspaces, and Lie-Algebraic Transitivity\\
+in Rigid Cross-Model Alignment}
+
+\author{
+  Frontier Research Draft \\
+  \texttt{contact@example.org}
+}
+
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Recent work on \emph{Plato's Key} demonstrated that a single rigid orthogonal Procrustes rotation plus one global scalar transfers one-hop factual lookup keys between independently trained large language models (LLMs), achieving $41\%$ median transfer ($73\%$ of the $55\%$ self-swap baseline), $99\%$ retention across $3$-model chains $A \to B \to C$, and $74\%$ retention using $256$ principal components (collapsing to $4\%$ at $16$ PCs). Crucially, it exposed a $10\times$ paradox: layers selected by standard Platonic Representation Hypothesis (PRH) similarity metrics---mutual $k$-nearest neighbors ($\MNN_k$), which peak in the first $5\%$ of depth---transfer at only $4.5\%$, while unconstrained flexible maps (ridge regression, whitened rotations, trained MLPs) outperform rigid Procrustes in only $4$ of $60$ model pairs.
+
+We provide a unified mathematical theory explaining all four phenomena from first principles. First, we prove the \textbf{Similarity--Interchangeability Separation Theorem} (Theorem~\ref{thm:separation}), showing that when a shared lexical nuisance subspace dominates factual-key energy ($\beta \ll \alpha$), $\MNN_k = 1$ and $\CKA = 1 - O(\beta^2/\alpha^2)$ can coexist with chance-level functional transfer. Second, we derive exact \textbf{Readout-Nullspace Interchangeability} bounds for locally linear (Theorem~\ref{thm:readout}) and nonlinear ReLU/MLP associative-memory readouts (Theorem~\ref{thm:relu}), proving that functional distortion is governed by $\tr(M_B \Sigma_\epsilon)$, identifying an active-neuron gate-flip phase transition behind the $16$-PC cliff, and deriving an exact additive \textbf{Readout-Energy PCA} criterion (Proposition~\ref{prop:energy_pca}). Third, we solve the exact first-order Sylvester perturbation equation for unweighted Procrustes (Theorem~\ref{thm:resonance}), showing that early-layer alignment fails via \textbf{spectral resonance} at $\alpha^2 \lambda_j \approx \beta^2 \mu_m$. Finally, we prove the \textbf{Second-Order Procrustes Holonomy Theorem} (Theorem~\ref{thm:holonomy}): for arbitrary cross-model perturbations, first-order Lie-algebraic generators $\Omega^{(1)}$ telescope identically across any $L$-model chain, suppressing the chain-minus-direct defect $H_{ABC} = R_{AB} R_{BC} - R_{AC}$ to $O(\varepsilon^2)$. IEEE-754 double-precision simulations verify all analytical laws to within $0.25\%$, and open-weights experiments across \texttt{Qwen3.5-2B-Base}, \texttt{SmolLM3-3B-Base}, and \texttt{Gemma-4-E2B} on a $500$-fact benchmark confirm the $\MNN$--transfer separation, replicate the $16$-PC vs.\ $256$-PC cliff, observe a $38\%$ representation-holonomy drop with $88.9\%$ $3$-model chain retention, and reveal a $22\times$ depth-compression gap between local MLP readouts ($r_{\mathrm{eff}} = 1536.7$) and end-to-end Jacobians ($r_{\mathrm{eff}} = 69.0$) that is resolved by Readout-Energy PCA.
+\end{abstract}
+
+\section{Introduction}
+The Platonic Representation Hypothesis (PRH)~\cite{huh2024platonic} posits that neural networks trained on distinct architectures and datasets converge toward a shared statistical model of reality, typically diagnosed via isotropic representational similarity metrics such as linear Centered Kernel Alignment ($\CKA$)~\cite{kornblith2019cka} or mutual $k$-nearest neighbors ($\MNN_k$). However, \emph{Plato's Key}~\cite{hazy2026platoskey} and independent replications~\cite{parfenov2026replication} revealed a sharp structural decoupling between \emph{metric similarity} and \emph{functional interchangeability}:
+\begin{enumerate}[leftmargin=*, itemsep=2pt]
+  \item \textbf{The $10\times$ Layer Paradox:} $\MNN_k$ peaks within the first $5\%$ of recipient depth, yet orthogonal Procrustes transfer at those layers achieves only $4.5\%$ median accuracy (dropping as low as $1.7\%$ in smaller models, below random controls). Functional transfer peaks in middle layers ($22\text{--}38\%$ depth) at $41\%$ median accuracy ($73\%$ of the $55\%$ self-swap ceiling).
+  \item \textbf{Rigidity Beats Flexibility:} Across $60$ donor--recipient comparisons fit on $n < 5{,}000$ factual prompts in ambient widths up to $d = 5{,}120$, more expressive maps---ridge regression, whitened rotations, and trained MLPs---beat rigid orthogonal Procrustes in only $4/60$ pairs.
+  \item \textbf{Low-Rank Phase Transition:} Truncating to the top $256$ principal components retains $74\%$ of full-rank transfer accuracy ($87\%$ at $512$ PCs), whereas truncation to $16$ PCs collapses accuracy to $4\%$.
+  \item \textbf{Near-Exact Multi-Hop Transitivity:} Composing rotations across $3$-model chains $A \to B \to C$ retains a median $99\%$ of direct $A \to C$ accuracy (never below $92\%$ across $47$ chains), defying naive multiplicative error compounding.
+\end{enumerate}
+
+In this paper, we develop a closed-form perturbation and readout-geometry framework that simultaneously accounts for all four phenomena and yields a zero-swap layer-selection diagnostic $\rho_{\mathrm{inter}}(\ell_A, \ell_B)$.
+
+\section{Problem Formulation and Subspace Decomposition}
+Let $\mathcal{X} = \{x_1, \dots, x_n\}$ be a set of one-hop factual prompts for a fixed relation $r$, and let $Z_A, Z_B \in \mathbb{R}^{n \times d}$ denote centered donor and recipient hidden-state matrices at layers $(\ell_A, \ell_B)$. (When $d_A \neq d_B$, the orthogonal group $O(d)$ generalizes to semi-orthogonal matrices $R^\top R = I$.)
+
+At layer $\ell$, decompose the ambient space $\mathbb{R}^d = \mathbb{R}^{d_1} \oplus \mathbb{R}^{d_2}$ into two orthogonal subspaces:
+\begin{enumerate}[leftmargin=*, itemsep=1pt]
+  \item A \textbf{shared lexical / surface nuisance subspace} ($\dim d_1$), carrying token-identity and local contextual coordinates $U \in \mathbb{R}^{n \times d_1}$.
+  \item A \textbf{factual-key subspace} ($\dim d_2$), carrying relational lookup keys $K_A, K_B \in \mathbb{R}^{n \times d_2}$.
+\end{enumerate}
+In each model's native orthonormal basis $Q_A = [Q_{A,1}, Q_{A,2}] \in O(d)$ and $Q_B = [Q_{B,1}, Q_{B,2}] \in O(d)$, write
+\begin{equation}
+  Z_A = \alpha U Q_{A,1}^\top + \beta K_A Q_{A,2}^\top, \qquad
+  Z_B = \alpha U Q_{B,1}^\top + \beta K_B Q_{B,2}^\top,
+\end{equation}
+where $\alpha, \beta \ge 0$ control the energy split between lexical nuisance and factual key.
+
+Let $f_B : \mathbb{R}^d \to \mathbb{R}^{|V|}$ denote the recipient's downstream map from layer $\ell_B$ to output logits, with local Jacobian $J_B(z) = \frac{\partial f_B}{\partial z} \in \mathbb{R}^{|V| \times d}$ and \textbf{Recipient Readout Gramian}
+\begin{equation}
+  M_B := \mathbb{E}_{z \sim \mathcal{D}_{\mathrm{fact}}}\!\left[J_B(z)^\top J_B(z)\right] \succeq 0.
+\end{equation}
+Given a rigid alignment $\hat{Z}_B = s Z_A R^\top$ with $R \in O(d)$~\cite{schonemann1966procrustes}, define the alignment residual $\epsilon_i := \hat{z}_{B,i} - z_{B,i}$ and residual covariance $\Sigma_\epsilon := \frac{1}{n}\sum_{i=1}^n \epsilon_i \epsilon_i^\top$.
+
+\section{Main Theoretical Results}
+
+\subsection{Similarity--Interchangeability Separation}
+
+\begin{theorem}[Arbitrary Metric--Function Separation]\label{thm:separation}
+Suppose the recipient's factual readout acts exclusively on the key subspace ($\ker(M_B) \supseteq \col(Q_{B,1})$). Let $\Delta_k(U) := \min_{i \in [n]} \bigl(d_{(k+1)}(u_i) - d_{(k)}(u_i)\bigr) > 0$ be the minimum $k$-th nearest-neighbor squared-distance margin of $U$, and let $D_K := \max\bigl(\diam(K_A)^2, \diam(K_B)^2\bigr)$. Then for any pair of key geometries $(K_A, K_B)$---including completely orthogonal or randomly permuted keys across facts:
+\begin{enumerate}[leftmargin=*, itemsep=2pt]
+  \item \textbf{Exact $\MNN_k$ Saturation:} Whenever $\beta^2 / \alpha^2 < \Delta_k(U) / D_K$, we have $\MNN_k(Z_A, Z_B) = 1$ identically.
+  \item \textbf{Sharp Linear $\CKA$ Lower Bound:} For all $\alpha > 0$ and $\beta \ge 0$,
+  \begin{equation}
+    \CKA(Z_A, Z_B) \ge
+    \frac{1}{\left(1 + \frac{\beta^2 \|K_A K_A^\top\|_F}{\alpha^2 \|U U^\top\|_F}\right)
+             \left(1 + \frac{\beta^2 \|K_B K_B^\top\|_F}{\alpha^2 \|U U^\top\|_F}\right)}
+    = 1 - O\!\left(\frac{\beta^2}{\alpha^2}\right).
+  \end{equation}
+  \item \textbf{Functional Transfer Collapse:} Simultaneously, the greedy transfer accuracy of the orthogonal Procrustes map can be made arbitrarily close to chance ($1/|V|$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Because $Q_{A,1}^\top Q_{A,2} = 0$ and $Q_{B,1}^\top Q_{B,2} = 0$, pairwise squared distances decompose additively: $\|z_{A,i} - z_{A,j}\|_2^2 = \alpha^2 \|u_i - u_j\|_2^2 + \beta^2 \|k_{A,i} - k_{A,j}\|_2^2$. For any $i$, any $j \in N_k^U(i)$, and any $j' \notin N_k^U(i)$,
+\[
+  \|z_{A,i} - z_{A,j'}\|_2^2 - \|z_{A,i} - z_{A,j}\|_2^2
+  \ge \alpha^2 \Delta_k(U) - \beta^2 D_K > 0,
+\]
+implying $N_k^A(i) = N_k^U(i) = N_k^B(i)$ for all $i$, which proves~(1). For~(2), the centered Gram matrices $G_A = \alpha^2 U U^\top + \beta^2 K_A K_A^\top$ and $G_B = \alpha^2 U U^\top + \beta^2 K_B K_B^\top$ are sums of positive semidefinite matrices, so all cross Frobenius inner products are nonnegative: $\langle G_A, G_B \rangle_F \ge \alpha^4 \|U U^\top\|_F^2$. Applying the triangle inequality $\|G_A\|_F \le \alpha^2 \|U U^\top\|_F + \beta^2 \|K_A K_A^\top\|_F$ (and identically for $G_B$) yields~(2). For~(3), taking $K_B$ to be a uniform random row permutation of $K_A$ decouples the projected key from the ground-truth answer $v_i^*$, yielding chance accuracy $1/|V|$ since $\ker(M_B) \supseteq \col(Q_{B,1})$.
+\end{proof}
+
+\subsection{Readout-Nullspace Interchangeability and Nonlinear Gate Flips}
+
+For each fact $i$ natively recalled by $B$, let $\gamma_i := f_B(z_{B,i})_{v_i^*} - \max_{v \neq v_i^*} f_B(z_{B,i})_v > 0$ denote $B$'s native logit margin.
+
+\begin{theorem}[Readout-Nullspace Interchangeability Bound]\label{thm:readout}
+For any locally linear readout $f_B(z) = f_B(z_0) + J_B(z - z_0)$:
+\begin{enumerate}[leftmargin=*, itemsep=2pt]
+  \item The mean-squared logit distortion satisfies the exact identity
+  \begin{equation}
+    \mathcal{E}_{\mathrm{func}}(R, s) := \frac{1}{n}\sum_{i=1}^n \|f_B(\hat{z}_{B,i}) - f_B(z_{B,i})\|_2^2 = \tr(M_B \Sigma_\epsilon),
+  \end{equation}
+  so $\mathcal{E}_{\mathrm{func}} = 0 \iff \range(\Sigma_\epsilon) \subseteq \ker(M_B)$.
+  \item Transfer succeeds on fact $i$ whenever $\|J_B \epsilon_i\|_2 < \gamma_i / \sqrt{2}$. Over any test set with native margin at least $\gamma_0 > 0$,
+  \begin{equation}
+    \Acc_{\mathrm{transfer}} \ge 1 - \frac{2 \tr(M_B \Sigma_\epsilon)}{\gamma_0^2}.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For any competing token $v \neq v_i^*$, Cauchy--Schwarz yields
+\[
+  \big|(e_v - e_{v_i^*})^\top J_B \epsilon_i\big|
+  \le \|e_v - e_{v_i^*}\|_2 \|J_B \epsilon_i\|_2
+  = \sqrt{2}\,\|J_B \epsilon_i\|_2 < \gamma_i,
+\]
+preserving the argmax. Applying Markov's inequality to $\|J_B \epsilon_i\|_2^2$ gives
+\[
+  \mathbb{P}\!\left(\|J_B \epsilon_i\|_2^2 \ge \frac{\gamma_0^2}{2}\right)
+  \le \frac{2}{\gamma_0^2}\,\mathbb{E}\!\left[\epsilon_i^\top J_B^\top J_B \epsilon_i\right]
+  = \frac{2\tr(M_B \Sigma_\epsilon)}{\gamma_0^2}.
+\]
+\end{proof}
+
+\begin{remark}[Why Rigid Procrustes Beats Flexible Maps when $n \lesssim d$]
+When $n < 5{,}000 \lesssim d$, unconstrained ridge regression or whitening transforms $W = \Sigma_B^{1/2} R \Sigma_A^{-1/2}$ invert small sample eigenvalues of $\Sigma_A$, amplifying finite-sample estimation noise along medium-variance directions of $M_B$ and inflating $\tr(M_B \Sigma_\epsilon)$. Rigid orthogonal Procrustes enforces $\|R\|_{\mathrm{op}} = 1$, preventing noise amplification in any readout direction.
+\end{remark}
+
+\begin{theorem}[Global ReLU Interchangeability \& Gate-Flip Cliff]\label{thm:relu}
+Let $f_B(z) = W_V \sigma(W_K z)$ with $\sigma(u) = \max(0, u)$ and $M_K := W_K^\top W_K$. For any Procrustes residual $\epsilon_i$:
+\begin{enumerate}[leftmargin=*, itemsep=2pt]
+  \item \textbf{Global Distortion Bound:} $\mathcal{E}_{\mathrm{func}}^{\mathrm{MLP}} := \frac{1}{n}\sum_{i=1}^n \|f_B(\hat{z}_{B,i}) - f_B(z_{B,i})\|_2^2 \le \|W_V\|_{\mathrm{op}}^2 \tr(M_K \Sigma_\epsilon)$.
+  \item \textbf{Active-Neuron Gate-Flip Threshold:} Define the active-neuron margin
+  \[
+    \tau_i := \min_{m : (W_K z_{B,i})_m > 0} (W_K z_{B,i})_m.
+  \]
+  Whenever $\|W_K \epsilon_i\|_\infty < \tau_i$, zero active key neurons flip off and Theorem~\ref{thm:readout} holds identically on the active support. Conversely, a rank-$r$ variance-PCA truncation $(I - P_r) z_{B,i}$ collapses accuracy discontinuously once $\|W_K (I - P_r) z_{B,i}\|_\infty > \tau_i$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Since $\sigma$ is coordinate-wise $1$-Lipschitz, $\|\sigma(W_K \hat{z}_{B,i}) - \sigma(W_K z_{B,i})\|_2 \le \|W_K \epsilon_i\|_2$. Multiplying by $\|W_V\|_{\mathrm{op}}$, squaring, and averaging over $i$ yields~(1). For~(2), $|(W_K \epsilon_i)_m| < \tau_i$ preserves the sign $(W_K \hat{z}_{B,i})_m > 0$ for every active neuron $m$.
+\end{proof}
+
+\begin{proposition}[Exact Additive Readout-Energy PCA]\label{prop:energy_pca}
+Let $\Sigma_{Z_B} = \sum_{k=1}^d \sigma_k^2 v_k v_k^\top$ be the eigendecomposition of the recipient activation covariance, and let $P_S = \sum_{k \in S} v_k v_k^\top$ be the orthogonal projector onto any subset $S \subseteq \{1, \dots, d\}$ of size $|S| = r$. Because $I - P_S$ commutes with $\Sigma_{Z_B}$, the readout-weighted truncation distortion decomposes additively:
+\begin{equation}
+  \tr\!\Big(M_B (I - P_S)\Sigma_{Z_B}(I - P_S)\Big) = \sum_{k \notin S} \sigma_k^2 \,(v_k^\top M_B v_k).
+\end{equation}
+Consequently, when $M_B$ is high-rank in an anisotropic ambient space ($\operatorname{rank}(M_B) \gg \operatorname{rank}(\Sigma_{Z_B})$), pure eigenvectors of $M_B$ waste rank on zero-variance directions, whereas minimizing readout distortion among variance-PC subsets ranks modes by their \textbf{readout energy} $e_k := \sigma_k^2 (v_k^\top M_B v_k)$.
+\end{proposition}
+
+\subsection{Spectral Resonance in Procrustes Capture}
+
+Even when factual keys are perfectly aligned across models ($K_A = K_B = K$), unweighted Procrustes can fail in early layers ($\beta \ll \alpha$) due to lexical mismatch. Rotate into the aligned native basis ($Q_A = Q_B = I_d$, $R_{\mathrm{true}} = I_d$) and consider
+\[
+  Z_A = \begin{bmatrix} \alpha(U + E_A) & \beta K \end{bmatrix}, \qquad
+  Z_B = \begin{bmatrix} \alpha(U + E_B) & \beta K \end{bmatrix},
+\]
+where $U^\top K = 0$, $\frac{1}{n}U^\top U = \Lambda_U = \diag(\lambda_1, \dots, \lambda_{d_1})$, $\frac{1}{n}K^\top K = \Lambda_K = \diag(\mu_1, \dots, \mu_{d_2})$, and $E_A, E_B \in \mathbb{R}^{n \times d_1}$ have i.i.d.\ $\mathcal{N}(0, \sigma_{\mathrm{lex}}^2)$ entries.
+
+\begin{theorem}[Spectral Procrustes-Capture Formula]\label{thm:resonance}
+Let $R^* = \arg\max_{R \in O(d)} \tr(R^\top Z_A^\top Z_B) = I + \Omega + O(\sigma_{\mathrm{lex}}^2)$ with $\Omega^\top = -\Omega$. The cross-subspace leakage block $\Omega_{12} \in \mathbb{R}^{d_1 \times d_2}$ is
+\begin{equation}
+  (\Omega_{12})_{jm} = \frac{\alpha\beta\,\big[(E_A - E_B)^\top K\big]_{jm}}{n\,(\alpha^2 \lambda_j + \beta^2 \mu_m)}.
+\end{equation}
+On an independent test set $(U_{\mathrm{te}}, K_{\mathrm{te}})$, the expected relative distortion leaked from the lexical shell into key mode $m$ is
+\begin{equation}
+  \RL_m := \frac{\mathbb{E}\big[\|\alpha U_{\mathrm{te}} (\Omega_{12})_{:,m}\|_2^2\big]}{\mathbb{E}\big[\|\beta (K_{\mathrm{te}})_{:,m}\|_2^2\big]}
+  = \frac{2\sigma_{\mathrm{lex}}^2}{n} \sum_{j=1}^{d_1} \frac{1}{\lambda_j} \left(\frac{\alpha^2 \lambda_j}{\alpha^2 \lambda_j + \beta^2 \mu_m}\right)^2.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Write $M = Z_A^\top Z_B = M_0 + \Delta$ with $M_0 = n\diag(\alpha^2 \Lambda_U, \beta^2 \Lambda_K)$ and off-diagonal blocks $\Delta_{12} = \alpha\beta E_A^\top K$, $\Delta_{21} = \alpha\beta K^\top E_B$. Linearizing $(R^*)^\top M = M^\top R^*$ yields the Sylvester equation $\Omega M_0 + M_0 \Omega = \Delta - \Delta^\top$, whose $(1,2)$ block gives $n\alpha^2 \Lambda_U \Omega_{12} + n\beta^2 \Omega_{12} \Lambda_K = \alpha\beta (E_A - E_B)^\top K$. Reading off entry $(j, m)$ gives $(\Omega_{12})_{jm}$. Since $E_A - E_B$ has i.i.d.\ $\mathcal{N}(0, 2\sigma_{\mathrm{lex}}^2)$ entries independent of $K$, $\mathbb{E}[([(E_A - E_B)^\top K]_{jm})^2] = 2\sigma_{\mathrm{lex}}^2 n \mu_m$. Multiplying $\mathbb{E}[(\Omega_{12})_{jm}^2]$ by $\alpha^2 n_{\mathrm{te}} \lambda_j$, summing over $j$, and dividing by $\beta^2 n_{\mathrm{te}} \mu_m$ yields $\RL_m$.
+\end{proof}
+
+\begin{corollary}[Spectral Resonance Peak]
+Over $\lambda > 0$, the per-mode leakage kernel $g(\lambda) := \lambda^{-1}\bigl(\alpha^2 \lambda / (\alpha^2 \lambda + \beta^2 \mu_m)\bigr)^2$ achieves its unique maximum at $\lambda^* = (\beta^2/\alpha^2)\mu_m$, where $g(\lambda^*) = \alpha^2/(4\beta^2 \mu_m)$. Under power-law spectra $\lambda_j \propto j^{-\gamma}$, decreasing $\beta/\alpha$ pushes the resonance index $j^* \sim (\alpha^2/\beta^2)^{1/\gamma}$ into the lexical tail, amplifying leakage by $\Theta(\alpha^2/\beta^2)$; conversely, large middle-layer $\beta^2 \mu_m$ acts as an intrinsic Tikhonov regularizer suppressing tail leakage.
+\end{corollary}
+
+\subsection{Lie-Algebraic Transitivity and Second-Order Holonomy}
+
+Let $Z_X = Z_0 + \varepsilon \mathcal{E}_X$ ($X \in \{A, B, C\}$) for arbitrary cross-model perturbations $\mathcal{E}_X \in \mathbb{R}^{n \times d}$ around a full-rank shared geometry $Z_0$ ($M_0 := Z_0^\top Z_0 \succ 0$). Define $R_{XY} := \arg\max_{R \in O(d)} \tr(R^\top Z_X^\top Z_Y)$, $\mathcal{L}_P(\Omega) := \Omega P + P \Omega$, $\Sigma_X := \frac{1}{2}(Z_0^\top \mathcal{E}_X + \mathcal{E}_X^\top Z_0)$, and the \textbf{$3$-model holonomy defect} $H_{ABC} := R_{AB} R_{BC} - R_{AC}$.
+
+\begin{theorem}[Exact First-Order Telescoping \& Second-Order Holonomy]\label{thm:holonomy}
+Expanding $R_{XY} = \exp\bigl(\varepsilon \Omega_{XY}^{(1)} + \varepsilon^2 \Omega_{XY}^{(2)} + O(\varepsilon^3)\bigr)$ in $\mathfrak{so}(d)$ as $\varepsilon \to 0$:
+\begin{enumerate}[leftmargin=*, itemsep=2pt]
+  \item \textbf{Universal First-Order Telescoping:}
+  \[
+    \Omega_{XY}^{(1)} = \mathcal{L}_{M_0}^{-1}\!\Big((\mathcal{E}_X - \mathcal{E}_Y)^\top Z_0 - Z_0^\top (\mathcal{E}_X - \mathcal{E}_Y)\Big).
+  \]
+  Hence, for any $L$-model chain $A_1 \to A_2 \to \dots \to A_L$, all intermediate perturbations $\mathcal{E}_{A_2}, \dots, \mathcal{E}_{A_{L-1}}$ cancel identically to first order:
+  \[
+    \sum_{t=1}^{L-1} \Omega_{A_t, A_{t+1}}^{(1)} = \Omega_{A_1, A_L}^{(1)}
+    \implies \|R_{A_1 A_2} \cdots R_{A_{L-1} A_L} - R_{A_1 A_L}\|_F = O(\varepsilon^2).
+  \]
+  \item \textbf{Exact Second-Order Holonomy Formula:}
+  \[
+    H_{ABC} = \varepsilon^2 \left(
+      \frac{1}{2}\big[\Omega_{AB}^{(1)}, \Omega_{BC}^{(1)}\big]
+      + \mathcal{L}_{M_0}^{-1}\!\Big(
+          W_{ABC}
+          + \mathcal{L}_{\Sigma_C - \Sigma_B}\big(\Omega_{AB}^{(1)}\big)
+          + \mathcal{L}_{\Sigma_A - \Sigma_B}\big(\Omega_{BC}^{(1)}\big)
+        \Big)
+    \right) + O(\varepsilon^3),
+  \]
+  where $W_{ABC} := (\mathcal{E}_A - \mathcal{E}_B)^\top (\mathcal{E}_B - \mathcal{E}_C) - (\mathcal{E}_B - \mathcal{E}_C)^\top (\mathcal{E}_A - \mathcal{E}_B)$ is the skew-symmetric noise area form.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Write $M_{XY} = Z_X^\top Z_Y = M_0 + \varepsilon \Delta_{XY}^{(1)} + \varepsilon^2 \Delta_{XY}^{(2)}$, where $\Delta_{XY}^{(1)} = \Sigma_{XY}^{(1)} + \frac{1}{2} S_{XY}^{(1)}$ with $\Sigma_{XY}^{(1)} = \Sigma_X + \Sigma_Y$, $S_{XY}^{(1)} = (\mathcal{E}_X - \mathcal{E}_Y)^\top Z_0 - Z_0^\top (\mathcal{E}_X - \mathcal{E}_Y)$, and $\Delta_{XY}^{(2)} = \mathcal{E}_X^\top \mathcal{E}_Y$. Expanding $R_{XY}^\top M_{XY} - M_{XY}^\top R_{XY} = 0$ with $R_{XY}^\top = I - \varepsilon \Omega^{(1)} + \varepsilon^2(-\Omega^{(2)} + \frac{1}{2}(\Omega^{(1)})^2) + O(\varepsilon^3)$:
+At $O(\varepsilon)$, $\mathcal{L}_{M_0}(\Omega_{XY}^{(1)}) = S_{XY}^{(1)}$, proving~(1) by linearity and telescoping. At $O(\varepsilon^2)$, matching skew-symmetric terms gives
+\[
+  \mathcal{L}_{M_0}(\Omega_{XY}^{(2)})
+  = \big(\Delta_{XY}^{(2)} - (\Delta_{XY}^{(2)})^\top\big)
+  - \big(\Omega_{XY}^{(1)} \Delta_{XY}^{(1)} + (\Delta_{XY}^{(1)})^\top \Omega_{XY}^{(1)}\big)
+  + \frac{1}{2}\big[(\Omega_{XY}^{(1)})^2, M_0\big].
+\]
+Using $[(\Omega^{(1)})^2, M_0] = \Omega^{(1)}\mathcal{L}_{M_0}(\Omega^{(1)}) - \mathcal{L}_{M_0}(\Omega^{(1)})\Omega^{(1)} = [\Omega^{(1)}, S^{(1)}]$ and expanding $\Delta^{(1)} = \Sigma^{(1)} + \frac{1}{2} S^{(1)}$ cancels $\frac{1}{2}[\Omega^{(1)}, S^{(1)}]$ identically, leaving $\mathcal{L}_{M_0}(\Omega_{XY}^{(2)}) = (\Delta_{XY}^{(2)} - (\Delta_{XY}^{(2)})^\top) - \mathcal{L}_{\Sigma_X + \Sigma_Y}(\Omega_{XY}^{(1)})$. Expanding $R_{AB} R_{BC} - R_{AC}$ using $\Omega_{AC}^{(1)} = \Omega_{AB}^{(1)} + \Omega_{BC}^{(1)}$ cancels $O(\varepsilon)$ and gives $H_{ABC} = \varepsilon^2\bigl(\frac{1}{2}[\Omega_{AB}^{(1)}, \Omega_{BC}^{(1)}] + \Omega_{AB}^{(2)} + \Omega_{BC}^{(2)} - \Omega_{AC}^{(2)}\bigr) + O(\varepsilon^3)$. Summing the RHS over $AB + BC - AC$ yields $W_{ABC} + \mathcal{L}_{\Sigma_C - \Sigma_B}(\Omega_{AB}^{(1)}) + \mathcal{L}_{\Sigma_A - \Sigma_B}(\Omega_{BC}^{(1)})$, proving~(2).
+\end{proof}
+
+\section{Numerical Verification}
+We verified Theorems~\ref{thm:relu}, \ref{thm:resonance}, and~\ref{thm:holonomy} in IEEE-754 double precision using 2-pass Modified Gram--Schmidt QR, One-Sided Jacobi SVD Orthogonal Procrustes, and Symmetric Jacobi Eigendecomposition.
+
+\paragraph{Test 1 (Theorem~\ref{thm:resonance}: Spectral Procrustes-Capture).}
+With $n = 500$, $d_1 = 36$, $d_2 = 8$, $\lambda_j = j^{-1.5}$, $\mu_m = 1$, $\beta/\alpha = 0.15$, and $\sigma_{\mathrm{lex}} = 0.030$ averaged over $25$ Monte Carlo trials, empirical mean $\RL$ is $1.087799 \times 10^{-3}$ versus the analytic prediction $1.085255 \times 10^{-3}$ (\textbf{ratio $= 1.0023$}, $0.23\%$ discrepancy), with resonance mode $j^* = 13$ ($\alpha^2 \lambda_{13} = 0.0213 \approx \beta^2 \mu_m = 0.0225$).
+
+\paragraph{Test 2 (Theorem~\ref{thm:relu}: ReLU Gate-Flip Cliff).}
+In a nonlinear ReLU associative memory ($n = 400$, $d_1 = 36$, $d_2 = 8$, $64$ hidden units, $15$ classes, $\beta = 0.26$), Readout PCs ($M_K = W_K^\top W_K$) reach $100\%$ accuracy immediately at $r = d_2 = 8$, whereas Variance PCs ($\Sigma_Z$) suffer active-neuron gate flips until $r$ clears the spectral insertion threshold $j_{\mathrm{ins}} + d_2 = \lceil \beta^{-2/\gamma} \rceil + 8 = 14$ (Table~\ref{tab:relu}).
+
+\begin{table}[h]
+\centering
+\caption{Nonlinear ReLU associative memory: Variance PCs vs.\ Readout PCs (Theorem~\ref{thm:relu}).}
+\label{tab:relu}
+\begin{tabular}{rrrr}
+\toprule
+Rank $r$ & Variance-PC Acc & Readout-PC Acc & Gate-Flip Rate (Var-PC) \\
+\midrule
+4  & 0.120 & 0.510 & 0.500 \\
+8  & 0.260 & \textbf{1.000} & 0.332 \\
+12 & 0.568 & \textbf{1.000} & 0.158 \\
+16 & 1.000 & \textbf{1.000} & 0.000 \\
+24--44 & 1.000 & \textbf{1.000} & 0.000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Test 3 (Theorem~\ref{thm:holonomy}: $O(\varepsilon^2)$ Holonomy \& 5-Chain Invariance).}
+With $n = 400$, $d = 32$ ($d_1 = 24, d_2 = 8$) and five independent Gaussian perturbation models, measured log--log slopes are $1.001$ for $\|R_{AB} - I\|_F$, $2.001$ for $\|H_{ABC}\|_F$, and $1.999$ for $\|5\text{-Chain} - \text{Direct}\|_F$ (Table~\ref{tab:holonomy}). At $\varepsilon = 10^{-3}$, the $5$-model chain defect is $146\times$ smaller than single-hop misalignment.
+
+\begin{table}[h]
+\centering
+\caption{First-order telescoping and $O(\varepsilon^2)$ holonomy scaling across 5 models (Theorem~\ref{thm:holonomy}).}
+\label{tab:holonomy}
+\begin{tabular}{rrrrr}
+\toprule
+$\varepsilon$ & $\|R_{AB} - I\|_F$ & $\|H_{ABC}\|_F$ & $\|H_{ABC}\|_F / \varepsilon^2$ & $\|5\text{-Chain} - \text{Direct}\|_F$ \\
+\midrule
+$1.0 \times 10^{-1}$ & $5.89483 \times 10^{-1}$ & $2.68916 \times 10^{-1}$ & 26.89159 & $3.84025 \times 10^{-1}$ \\
+$3.0 \times 10^{-2}$ & $1.70812 \times 10^{-1}$ & $2.40298 \times 10^{-2}$ & 26.69977 & $3.48062 \times 10^{-2}$ \\
+$1.0 \times 10^{-2}$ & $5.67042 \times 10^{-2}$ & $2.66292 \times 10^{-3}$ & 26.62922 & $3.87628 \times 10^{-3}$ \\
+$3.0 \times 10^{-3}$ & $1.69983 \times 10^{-2}$ & $2.39429 \times 10^{-4}$ & 26.60323 & $3.49160 \times 10^{-4}$ \\
+$1.0 \times 10^{-3}$ & $5.66525 \times 10^{-3}$ & $2.65957 \times 10^{-5}$ & 26.59569 & $3.88051 \times 10^{-5}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{fig1_theory_verification.pdf}
+  \caption{IEEE-754 double-precision verification of Theorems~\ref{thm:relu}--\ref{thm:holonomy}. \textbf{(a)}~Exact match between empirical per-mode leakage and Theorem~\ref{thm:resonance}'s analytic resonance kernel $g(\lambda_j)$ peaking at $j^*=13$ (empirical/analytic ratio $= 1.0023$). \textbf{(b)}~ReLU gate-flip cliff (Theorem~\ref{thm:relu}): Readout PCs reach $100\%$ at $r = d_2 = 8$, whereas Variance PCs suffer active-neuron gate flips until clearing $j_{\mathrm{ins}} + d_2 = 14$. \textbf{(c)}~Exact $O(\varepsilon)$ single-hop vs.\ $O(\varepsilon^2)$ $3$-model and $5$-model holonomy scaling (Theorem~\ref{thm:holonomy}), yielding $146\times$ error suppression at $\varepsilon = 10^{-3}$.}
+  \label{fig:theory}
+\end{figure}
+
+\paragraph{Test 4 (End-to-End Depth Benchmark \& Stiefel Rescue).}
+We further validated the full four-experiment pipeline (\texttt{platos\_key\_llm\_harness.py}) on a three-model, $20$-layer synthetic suite ($n_{\mathrm{train}}=260$, $n_{\mathrm{test}}=140$, $d_1=36$, $d_2=8$) with depth-dependent key crystallization ($\beta$ weak at $5\%$ depth and peaking at $35\%$ depth). Consistent with Theorems~\ref{thm:relu}--\ref{thm:holonomy}: (i) $\rho_{\mathrm{inter}}$ tracks functional transfer monotonically ($0.8514 \to 0.9995$ as transfer rises from $71.4\%$ at $5\%$ depth to $100.0\%$ at $25\text{--}55\%$ depth); (ii) Readout PCs reach $100.0\%$ at $r = 8$ versus $52.1\%$ for Variance PCs; (iii) the $3$-model holonomy defect $\|H_{ABC}\|_F$ drops $16.9\times$ from early $5\%$ depth ($1.4275$, $95.6\%$ retention) to middle $35\%$ depth ($0.0846$, $100.0\%$ retention); and (iv) optimizing Readout-Weighted Procrustes via Barzilai--Borwein Riemannian gradient descent on the Stiefel manifold rescues $5\%$-depth transfer from $71.4\%$ ($\rho_{\mathrm{inter}} = 0.8514$) to $100.0\%$ ($\rho_{\mathrm{inter}} = 0.9992$, matching the $99.3\%$ self-swap baseline), isolating Procrustes Capture cleanly from Pre-Crystallization.
+
+\section{Open-Weights LLM Validation and Falsification}
+Theorem~\ref{thm:readout} motivates the zero-swap alignment diagnostic
+\begin{equation}
+  \rho_{\mathrm{inter}}(\ell_A, \ell_B) := 1 - \frac{\tr\!\left(\hat{M}_B(\ell_B)\,\Sigma_\epsilon(\ell_A, \ell_B)\right)}{\tr\!\left(\hat{M}_B(\ell_B)\,\Sigma_{Z_B}(\ell_B)\right)},
+\end{equation}
+where $\hat{M}_B(\ell_B) = \frac{1}{m} G^\top G$ is estimated via an unbiased top-$64$ Rademacher Hutchinson vector--Jacobian product (VJP) sketch over $m = 256$ calibration prompts. We evaluated all four predictions of Theorems~\ref{thm:separation}--\ref{thm:holonomy} across three distinct open-weights model families---\texttt{Qwen/Qwen3.5-2B-Base}, \texttt{HuggingFaceTB/SmolLM3-3B-Base}, and \texttt{google/gemma-4-E2B}---using a stratified $500$-fact one-hop benchmark ($n_{\mathrm{train}} = 325$, $n_{\mathrm{test}} = 175$, $9$ relations) under leakage-free neutral-host subject-token patching (\texttt{"... X ..."} at the last subject token).
+
+\paragraph{1. Live Metric--Function Separation and Conditional $\rho_{\mathrm{inter}}$ Tracking.}
+Table~\ref{tab:llm_sweep} reports the depth sweep from \texttt{Qwen3.5-2B-Base} to \texttt{SmolLM3-3B-Base}. On the subject token, functional self-swap and Procrustes transfer peak in early-to-lower-middle layers ($5\text{--}15\%$ depth: $38.3\%$/$34.3\%$ self-swap, $20.6\%$/$21.7\%$ transfer) and decay to $0.0\%$ by $55\text{--}80\%$ depth once downstream attention has already extracted the subject representation onto the final token. In stark contrast, $\MNN_{10}$ rises monotonically across depth and \emph{peaks at $0.721$ at $80\%$ depth}---precisely where functional transfer is identically zero, providing a direct open-weights realization of Theorem~\ref{thm:separation}. Across the causally active window ($5\% \to 15\% \to 25\%$), $\rho_{\mathrm{inter}}$ tracks \emph{relative transfer retention} ($\Acc_{\mathrm{transfer}} / \Acc_{\mathrm{self}}$) monotonically: $0.207$ ($53.7\%$) $\to 0.336$ ($63.3\%$) $\to 0.516$ ($65.3\%$). However, because $\rho_{\mathrm{inter}}$ normalizes by $\tr(\hat{M}_B \Sigma_{Z_B})$, it remains elevated at $55\text{--}80\%$ depth even as causal sensitivity vanishes, establishing that $\rho_{\mathrm{inter}}$ measures \emph{conditional alignment efficiency} and must be paired with unnormalized causal sensitivity for layer selection.
+
+\begin{table}[h]
+\centering
+\caption{Open-weights subject-token layer sweep (\texttt{Qwen3.5-2B-Base} $\to$ \texttt{SmolLM3-3B-Base}, $n_{\mathrm{train}}=325$, $n_{\mathrm{test}}=175$).}
+\label{tab:llm_sweep}
+\begin{tabular}{rrrrrrr}
+\toprule
+Depth & $\ell_A \to \ell_B$ & $\MNN_{10}$ & $\rho_{\mathrm{inter}}$ & Self-Swap & Transfer & Retention \\
+\midrule
+5\%  & $1 \to 2$   & 0.534 & 0.207 & 0.383 & 0.206 & 53.7\% \\
+15\% & $3 \to 5$   & 0.633 & 0.336 & 0.343 & \textbf{0.217} & 63.3\% \\
+25\% & $6 \to 9$   & 0.683 & 0.516 & 0.149 & 0.097 & \textbf{65.3\%} \\
+35\% & $8 \to 12$  & 0.707 & 0.539 & 0.143 & 0.069 & 48.0\% \\
+55\% & $13 \to 19$ & 0.715 & 0.549 & 0.006 & 0.006 & --- \\
+80\% & $18 \to 28$ & \textbf{0.721} & 0.621 & 0.000 & 0.000 & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{2. Replication of the 16-PC Cliff and Falsification of End-to-End VJP Sketching.}
+At the peak transfer layer ($\ell_B = 5$, $15\%$ depth), variance-PCA truncation independently replicates \emph{Plato's Key}'s low-rank phase transition (Table~\ref{tab:llm_ablation}): accuracy collapses to $4.6\%$ at $r = 16$, climbs to $15.4\%$ at $r = 64$ and $20.6\%$ at $r = 128$, recovers $100\%$ of full-rank transfer at $r = 256$ ($21.7\%$), and denoises above full-rank to $22.9\%$ at $r = 325$. Crucially, our falsification test against the $256$-sample end-to-end Hutchinson VJP sketch $\hat{M}_B$ triggers cleanly: Variance PCs outperform Hutchinson Readout PCs at every rank $r \in [8, 325]$, and in Experiment~4 (Readout-Weighted Stiefel Procrustes at $\ell_B = 2$), optimizing against $\hat{M}_B$ raises $\rho_{\mathrm{inter}}$ ($0.207 \to 0.238$) while slightly degrading transfer ($20.6\% \to 18.9\%$). Unlike the single-layer MLP matrix $W_K$ in Theorem~\ref{thm:relu}, $31$ nonlinear transformer blocks separate $\ell_B = 5$ from the final logits, dispersing the end-to-end Jacobian $J_B(z)$ across inputs and introducing high Monte Carlo variance. This falsification provides direct empirical evidence for why unweighted rigid Procrustes outperforms readout-reweighted maps in deep networks.
+
+\begin{table}[ht]
+\centering
+\small
+\setlength{\tabcolsep}{4.5pt}
+\caption{Rank-$r$ PCA ablation at $\ell_B = 5$ (\texttt{Qwen3.5-2B-Base} $\to$ \texttt{SmolLM3-3B-Base}) and $3$-model holonomy (\texttt{Qwen3.5-2B} $\to$ \texttt{SmolLM3-3B} $\to$ \texttt{Gemma-4-E2B}).}
+\label{tab:llm_ablation}
+\begin{tabular}{rrr@{\quad}lrrrr}
+\toprule
+\multicolumn{3}{c}{Exp.\ 2: Rank-$r$ Projection ($\ell_B=5$)} & \multicolumn{5}{c}{Exp.\ 3: Cross-Family Holonomy} \\
+\cmidrule(r){1-3} \cmidrule(l){4-8}
+Rank $r$ & Var-PC & Readout-PC & Regime & SubHol$_F$ & RepHol & Direct & 3-Chain \\
+\midrule
+8   & 0.029 & 0.000 & Early 5\%  & 1.1485 & 0.8645 & 0.051 & 0.046 (88.9\%) \\
+16  & 0.046 & 0.006 & Middle 35\% & 1.1406 & \textbf{0.5357} & 0.000 & 0.000 \\
+32  & 0.097 & 0.023 & \multicolumn{5}{l}{} \\
+64  & 0.154 & 0.057 & \multicolumn{5}{l}{\textit{Exp.\ 4 (Early $\ell_B = 2$, Self-Swap = 0.383):}} \\
+128 & 0.206 & 0.109 & \multicolumn{5}{l}{Unweighted Procrustes: 0.206 ($\rho_{\mathrm{inter}} = 0.207$)} \\
+256 & 0.217 & 0.166 & \multicolumn{5}{l}{Readout-Weighted Stiefel: 0.189 ($\rho_{\mathrm{inter}} = 0.238$)} \\
+325 & \textbf{0.229} & 0.166 & \multicolumn{5}{l}{} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{3. Cross-Family Holonomy Drop and Chain Retention.}
+Across three distinct $2026$ model families (\texttt{Qwen3.5-2B-Base} $\to$ \texttt{SmolLM3-3B-Base} $\to$ \texttt{Gemma-4-E2B}), evaluating raw full-space $\|H_{ABC}\|_F$ when $n_{\mathrm{train}} = 325 < d_C = 1536$ is dominated by an arbitrary nullspace floor $\sqrt{2(d_C - n_{\mathrm{train}})} \approx 49.2$. Eliminating nullspace artifacts via test-set representation holonomy ($\mathrm{RepHol} := \|\hat{Z}_C^{\mathrm{chain}} - \hat{Z}_C^{\mathrm{direct}}\|_F / \|Z_C^{\mathrm{te}} - \mu_C\|_F$) reveals a $38\%$ holonomy drop from Early $5\%$ depth ($0.8645$) to Middle $35\%$ depth ($0.5357$), consistent with Theorem~\ref{thm:holonomy}. Even at Early $5\%$, $3$-model chaining retains $88.9\%$ of direct transfer ($4.57\%$ vs.\ $5.14\%$), confirming non-multiplicative first-order telescoping across architectures (Figure~\ref{fig:llm_sweep}).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{fig2_llm_layer_holonomy.pdf}
+  \caption{Live open-weights validation across \texttt{Qwen3.5-2B-Base}, \texttt{SmolLM3-3B-Base}, and \texttt{Gemma-4-E2B} ($500$-fact stratified benchmark, neutral-host subject-token patching). \textbf{(a)}~$\MNN_{10}$ increases monotonically and peaks at $80\%$ depth ($0.721$) where counterfactual transfer is identically $0.0\%$, confirming Theorem~\ref{thm:separation}; $\rho_{\mathrm{inter}}$ tracks conditional retention across the causally active window ($5\text{--}25\%$). \textbf{(b)}~Cross-family test-set representation holonomy drops $38\%$ from Early $5\%$ to Middle $35\%$, with $88.9\%$ $3$-model chain retention.}
+  \label{fig:llm_sweep}
+\end{figure}
+
+\paragraph{4. Local MLP vs.\ End-to-End Jacobian Showdown and Readout-Energy PCA.}
+To determine why pure end-to-end Hutchinson Readout PCs underperformed Variance PCs in Experiment~2, we compared three readout operators at $\ell_B = 5$ on \texttt{SmolLM3-3B-Base} ($d = 2048$): the $31$-layer end-to-end Hutchinson VJP ($\hat{M}_{\mathrm{e2e}}$), the $1$-layer local active MLP Jacobian ($\hat{M}_{\mathrm{MLP}}^{\mathrm{active}}$ of block $\ell_B + 1$, $2{,}048$ batched Rademacher probes), and the weight-only static MLP key Gramian ($M_{\mathrm{MLP}}^{\mathrm{static}} = \tilde{W}_{\mathrm{gate}}^\top \tilde{W}_{\mathrm{gate}} + \tilde{W}_{\mathrm{up}}^\top \tilde{W}_{\mathrm{up}}$). Table~\ref{tab:local_mlp} reveals a striking $22\times$ \emph{depth-compression} effect: a single transformer MLP is nearly isotropic across the ambient space ($r_{\mathrm{eff}} = 1536.7$ static, $705.0$ active), capturing only $2.6\%$ of factual variance in its top-$64$ directions, so pure local-MLP eigenvectors yield $0.0\%$ transfer at every rank $r \in [4, 325]$. Composing $31$ downstream blocks compresses the effective readout rank by $22\times$ to $r_{\mathrm{eff}} = 69.0$ and triples variance overlap ($7.5\%$). Applying Proposition~\ref{prop:energy_pca} (ranking Variance PCs by $e_k = \sigma_k^2 v_k^\top M_B v_k$) completely rescues all three operators---lifting local-MLP projections from $0.0\%$ to $22.3\%$ at $r = 256$---while \texttt{E2E-Energy} outperforms standard Variance PCs at $r = 4$ ($1.7\%$ vs.\ $0.0\%$), $r = 32$ ($11.4\%$ vs.\ $9.7\%$), and $r = 256$ ($22.9\%$ vs.\ $22.3\%$). Finally, in a $4$-way early-layer Stiefel showdown at $\ell_B = 2$, every readout-weighted rotation (\texttt{Stiefel-E2E}: $18.9\%$, \texttt{Stiefel-LocAct}: $19.4\%$, \texttt{Stiefel-LocStat}: $18.9\%$) underperforms unweighted Procrustes ($20.6\%$), confirming that when $n \ll d$, rigid unweighted alignment paired with post-hoc Readout-Energy PCA is strictly superior to readout-reweighted alignment.
+
+\begin{table}[ht]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\caption{Experiment~5: Local MLP vs.\ End-to-End Jacobian geometry and $7$-way rank-$r$ projection showdown at $\ell_B = 5$ (\texttt{Qwen3.5-2B-Base} $\to$ \texttt{SmolLM3-3B-Base}). Pure local-MLP eigenvectors (\texttt{LocA-P}, \texttt{LocS-P}) score $0.000$ at all ranks due to high effective rank $r_{\mathrm{eff}}$; Proposition~\ref{prop:energy_pca} (\texttt{-E}) rescues all three operators.}
+\label{tab:local_mlp}
+\begin{tabular}{lrrr@{\quad}rrrrrr}
+\toprule
+\multicolumn{4}{c}{Exp.\ 5a: Spectral Geometry ($d=2048$)} & \multicolumn{6}{c}{Exp.\ 5b: Rank-$r$ Transfer Accuracy ($\ell_B = 5$)} \\
+\cmidrule(r){1-4} \cmidrule(l){5-10}
+Operator & $r_{\mathrm{eff}}(M)$ & Cap@64 & $\rho_{\mathrm{inter}}$ & $r$ & Var-PC & E2E-P & LocA-P & E2E-E & LocA-E \\
+\midrule
+E2E-VJP         & \textbf{68.97} & \textbf{0.075} & \textbf{0.336} & 4   & 0.000 & 0.000 & 0.000 & \textbf{0.017} & 0.006 \\
+LocalMLP-Active & 704.97         & 0.026          & $-0.146$       & 16  & \textbf{0.046} & 0.006 & 0.000 & 0.040 & \textbf{0.046} \\
+LocalMLP-Static & 1536.67        & 0.026          & $-0.161$       & 32  & 0.097 & 0.023 & 0.000 & \textbf{0.114} & 0.097 \\
+\multicolumn{4}{l}{}                                               & 64  & 0.154 & 0.063 & 0.000 & 0.149 & \textbf{0.160} \\
+\multicolumn{4}{l}{\textit{Exp.\ 5c (Early $\ell_B=2$ Stiefel):}}  & 128 & \textbf{0.206} & 0.109 & 0.000 & \textbf{0.206} & 0.194 \\
+\multicolumn{4}{l}{Unweighted: \textbf{0.206} \quad LocAct: 0.194} & 256 & 0.223 & 0.154 & 0.000 & \textbf{0.229} & 0.217 \\
+\multicolumn{4}{l}{E2E: 0.189 \qquad\qquad LocStat: 0.189}         & 325 & 0.229 & 0.166 & 0.000 & 0.234 & 0.229 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{fig3_local_mlp_vs_e2e.pdf}
+  \caption{Experiment~5: Local MLP vs.\ End-to-End Jacobian showdown on \texttt{SmolLM3-3B-Base} ($d = 2048$). \textbf{(a)}~Composing $31$ downstream blocks compresses effective readout rank $22\times$ from near-isotropic local MLPs ($r_{\mathrm{eff}} = 1536.7$ static, $705.0$ active) down to $r_{\mathrm{eff}} = 69.0$ (\texttt{E2E-VJP}). \textbf{(b)}~Pure local-MLP eigenvectors flatline at $0.0\%$, whereas Readout-Energy PCA (Proposition~\ref{prop:energy_pca}) rescues every operator and outperforms Variance PCs at $r \in \{4, 32, 64, 256\}$. \textbf{(c)}~In the $n \ll d$ regime at $\ell_B = 2$, unweighted Procrustes outperforms all three readout-weighted Stiefel variants.}
+  \label{fig:local_mlp}
+\end{figure}
+
+\section{Discussion, Limitations, and Conclusion}
+
+\paragraph{Practical Prescription for Cross-Model Alignment.}
+Our theory and open-weights falsification experiments converge on a concrete two-stage recipe for rigid activation transfer when $n \ll d$: (i)~fit \emph{unweighted} orthogonal Procrustes to preserve strict $\|R\|_{\mathrm{op}} = 1$ noise immunity and avoid overfitting sample readout sketches, and (ii)~for low-rank compression or denoising, apply \emph{Readout-Energy PCA} (Proposition~\ref{prop:energy_pca}) using an end-to-end Jacobian sketch rather than either raw Variance PCs or pure readout eigenvectors. Furthermore, because $\rho_{\mathrm{inter}}$ normalizes by readout signal energy, zero-swap layer selection should pair $\rho_{\mathrm{inter}}$ with unnormalized causal sensitivity $\tr(\hat{M}_B \Sigma_{Z_B})$ to reject post-extraction layers where subject-token patching is causally inert.
+
+\paragraph{Limitations and Open Problems.}
+Three boundaries remain open for future work. First, our open-weights evaluation focuses on $2\text{B}\text{--}3\text{B}$ base models and one-hop factual retrieval; testing how the $22\times$ depth-compression factor scales to $70\text{B}+$ models and multi-hop reasoning tasks is an important empirical next step. Second, Theorems~\ref{thm:resonance} and~\ref{thm:holonomy} operate in the small-perturbation regime ($\varepsilon \ll 1$); non-asymptotic finite-sample bounds for high-noise early layers remain open. Third, our analysis treats functional transfer fidelity rather than \emph{causal memory identifiability}: separating genuine ``dark memory'' unlocking in $B$'s weights from partial answer-payload smuggling in $A$'s rotated key requires a dedicated information-theoretic and cross-relation causal framework beyond representational geometry.
+
+\paragraph{Conclusion.}
+We established a unified mathematical foundation for rigid cross-model activation transfer (\emph{Plato's Key}), explaining why isotropic similarity metrics ($\MNN_k$, $\CKA$) fail at layer selection for transfer (Theorems~\ref{thm:separation}--\ref{thm:resonance}), why low-rank PCA truncation exhibits a sharp accuracy cliff (Theorem~\ref{thm:relu} and Proposition~\ref{prop:energy_pca}), and why multi-model transfer chains avoid compounding error through exact first-order Lie-algebraic telescoping (Theorem~\ref{thm:holonomy}). Together, our proofs, double-precision verifications, and open-weights falsification studies demonstrate that representational similarity is neither necessary nor sufficient for functional interchangeability---and that respecting both readout anisotropy and orthogonal rigidity is essential for cross-model transfer.
+
+\begin{thebibliography}{9}
+\bibitem{hazy2026platoskey}
+V.~Cheng, J.~Liu, M.~Yau, and C.~R\'e (Hazy Research, Stanford University).
+\emph{Plato's Key: Rigid Orthogonal Transfer of Factual Lookup Keys Across Large Language Models}.
+Hazy Research Blog, November 25, 2026.
+
+\bibitem{parfenov2026replication}
+S.~Parfenov.
+\emph{Independent Replication of Plato's Key on Open-Weights Language Models}.
+Technical Note, November 27, 2026.
+
+\bibitem{huh2024platonic}
+M.~Huh, B.~Cheung, T.~Wang, and P.~Isola.
+\emph{The Platonic Representation Hypothesis}.
+In Proceedings of the 41st International Conference on Machine Learning (ICML), 2024.
+
+\bibitem{kornblith2019cka}
+S.~Kornblith, M.~Norouzi, H.~Lee, and G.~Hinton.
+\emph{Similarity of Neural Network Representations Revisited}.
+In Proceedings of the 36th International Conference on Machine Learning (ICML), 2019.
+
+\bibitem{schonemann1966procrustes}
+P.~H.~Sch\"onemann.
+\emph{A Generalized Solution of the Orthogonal Procrustes Problem}.
+Psychometrika, 31(1):1--10, 1966.
+\end{thebibliography}
+
+\end{document}

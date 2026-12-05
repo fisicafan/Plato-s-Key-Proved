@@ -1,0 +1,500 @@
+{"prompt": "The capital of Lebanon is", "target": " Beirut", "relation": "capital"}
+{"prompt": "The city of Novosibirsk is located in", "target": " Russia", "relation": "city_country"}
+{"prompt": "The chemical symbol for Neon is", "target": " Ne", "relation": "element_symbol"}
+{"prompt": "The capital of Morocco is", "target": " Rabat", "relation": "capital"}
+{"prompt": "The city of Curitiba is located in", "target": " Brazil", "relation": "city_country"}
+{"prompt": "The surname of the author of The Handmaid's Tale is", "target": " Atwood", "relation": "author_surname"}
+{"prompt": "The capital of the U.S. state of Rhode Island is", "target": " Providence", "relation": "us_state_capital"}
+{"prompt": "The capital of Germany is", "target": " Berlin", "relation": "capital"}
+{"prompt": "The chemical symbol for Nickel is", "target": " Ni", "relation": "element_symbol"}
+{"prompt": "The city of Da Nang is located in", "target": " Vietnam", "relation": "city_country"}
+{"prompt": "The landmark the Forbidden City is located in", "target": " China", "relation": "landmark_country"}
+{"prompt": "The company Mercedes-Benz is headquartered in", "target": " Germany", "relation": "company_country"}
+{"prompt": "The capital of Georgia is", "target": " Tbilisi", "relation": "capital"}
+{"prompt": "The official language of Finland is", "target": " Finnish", "relation": "country_language"}
+{"prompt": "The city of Istanbul is located in", "target": " Turkey", "relation": "city_country"}
+{"prompt": "The chemical symbol for Uranium is", "target": " U", "relation": "element_symbol"}
+{"prompt": "The surname of the author of Ulysses is", "target": " Joyce", "relation": "author_surname"}
+{"prompt": "The capital of Zambia is", "target": " Lusaka", "relation": "capital"}
+{"prompt": "The capital of the U.S. state of Maryland is", "target": " Annapolis", "relation": "us_state_capital"}
+{"prompt": "The currency used in India is the", "target": " rupee", "relation": "country_currency"}
+{"prompt": "The city of Mumbai is located in", "target": " India", "relation": "city_country"}
+{"prompt": "The landmark Mont-Saint-Michel is located in", "target": " France", "relation": "landmark_country"}
+{"prompt": "The capital of Latvia is", "target": " Riga", "relation": "capital"}
+{"prompt": "The chemical symbol for Lanthanum is", "target": " La", "relation": "element_symbol"}
+{"prompt": "The company TotalEnergies is headquartered in", "target": " France", "relation": "company_country"}
+{"prompt": "The city of Busan is located in", "target": " South Korea", "relation": "city_country"}
+{"prompt": "The surname of the author of The Prince is", "target": " Machiavelli", "relation": "author_surname"}
+{"prompt": "The capital of Colombia is", "target": " Bogota", "relation": "capital"}
+{"prompt": "The capital of the U.S. state of Missouri is", "target": " Jefferson City", "relation": "us_state_capital"}
+{"prompt": "The official language of Brazil is", "target": " Portuguese", "relation": "country_language"}
+{"prompt": "The chemical symbol for Calcium is", "target": " Ca", "relation": "element_symbol"}
+{"prompt": "The city of Salzburg is located in", "target": " Austria", "relation": "city_country"}
+{"prompt": "The capital of Thailand is", "target": " Bangkok", "relation": "capital"}
+{"prompt": "The landmark the Colosseum is located in", "target": " Italy", "relation": "landmark_country"}
+{"prompt": "The currency used in Thailand is the", "target": " baht", "relation": "country_currency"}
+{"prompt": "The company Rolex is headquartered in", "target": " Switzerland", "relation": "company_country"}
+{"prompt": "The surname of the author of The Grapes of Wrath is", "target": " Steinbeck", "relation": "author_surname"}
+{"prompt": "The capital of Botswana is", "target": " Gaborone", "relation": "capital"}
+{"prompt": "The city of Incheon is located in", "target": " South Korea", "relation": "city_country"}
+{"prompt": "The chemical symbol for Actinium is", "target": " Ac", "relation": "element_symbol"}
+{"prompt": "The capital of the U.S. state of Tennessee is", "target": " Nashville", "relation": "us_state_capital"}
+{"prompt": "The official language of Indonesia is", "target": " Indonesian", "relation": "country_language"}
+{"prompt": "The capital of Zimbabwe is", "target": " Harare", "relation": "capital"}
+{"prompt": "The city of Barcelona is located in", "target": " Spain", "relation": "city_country"}
+{"prompt": "The chemical symbol for Zirconium is", "target": " Zr", "relation": "element_symbol"}
+{"prompt": "The landmark the Sagrada Familia is located in", "target": " Spain", "relation": "landmark_country"}
+{"prompt": "The capital of Algeria is", "target": " Algiers", "relation": "capital"}
+{"prompt": "The surname of the author of Dracula is", "target": " Stoker", "relation": "author_surname"}
+{"prompt": "The city of Dresden is located in", "target": " Germany", "relation": "city_country"}
+{"prompt": "The company Lamborghini is headquartered in", "target": " Italy", "relation": "company_country"}
+{"prompt": "The capital of the U.S. state of New Mexico is", "target": " Santa Fe", "relation": "us_state_capital"}
+{"prompt": "The capital of Laos is", "target": " Vientiane", "relation": "capital"}
+{"prompt": "The chemical symbol for Germanium is", "target": " Ge", "relation": "element_symbol"}
+{"prompt": "The currency used in Russia is the", "target": " ruble", "relation": "country_currency"}
+{"prompt": "The city of Luxor is located in", "target": " Egypt", "relation": "city_country"}
+{"prompt": "The official language of Ukraine is", "target": " Ukrainian", "relation": "country_language"}
+{"prompt": "The capital of North Korea is", "target": " Pyongyang", "relation": "capital"}
+{"prompt": "The landmark Mount Fuji is located in", "target": " Japan", "relation": "landmark_country"}
+{"prompt": "The surname of the author of Othello is", "target": " Shakespeare", "relation": "author_surname"}
+{"prompt": "The chemical symbol for Radon is", "target": " Rn", "relation": "element_symbol"}
+{"prompt": "The city of Granada is located in", "target": " Spain", "relation": "city_country"}
+{"prompt": "The capital of Philippines is", "target": " Manila", "relation": "capital"}
+{"prompt": "The capital of the U.S. state of Hawaii is", "target": " Honolulu", "relation": "us_state_capital"}
+{"prompt": "The company Sony is headquartered in", "target": " Japan", "relation": "company_country"}
+{"prompt": "The city of Yokohama is located in", "target": " Japan", "relation": "city_country"}
+{"prompt": "The chemical symbol for Americium is", "target": " Am", "relation": "element_symbol"}
+{"prompt": "The capital of Venezuela is", "target": " Caracas", "relation": "capital"}
+{"prompt": "The surname of the author of The Old Man and the Sea is", "target": " Hemingway", "relation": "author_surname"}
+{"prompt": "The landmark the Terracotta Army is located in", "target": " China", "relation": "landmark_country"}
+{"prompt": "The city of Frankfurt is located in", "target": " Germany", "relation": "city_country"}
+{"prompt": "The official language of Iceland is", "target": " Icelandic", "relation": "country_language"}
+{"prompt": "The capital of Argentina is", "target": " Buenos Aires", "relation": "capital"}
+{"prompt": "The chemical symbol for Silver is", "target": " Ag", "relation": "element_symbol"}
+{"prompt": "The currency used in Indonesia is the", "target": " rupiah", "relation": "country_currency"}
+{"prompt": "The capital of the U.S. state of North Dakota is", "target": " Bismarck", "relation": "us_state_capital"}
+{"prompt": "The company Nestle is headquartered in", "target": " Switzerland", "relation": "company_country"}
+{"prompt": "The city of Brisbane is located in", "target": " Australia", "relation": "city_country"}
+{"prompt": "The capital of Madagascar is", "target": " Antananarivo", "relation": "capital"}
+{"prompt": "The surname of the author of Madame Bovary is", "target": " Flaubert", "relation": "author_surname"}
+{"prompt": "The chemical symbol for Gadolinium is", "target": " Gd", "relation": "element_symbol"}
+{"prompt": "The landmark Belem Tower is located in", "target": " Portugal", "relation": "landmark_country"}
+{"prompt": "The city of Kazan is located in", "target": " Russia", "relation": "city_country"}
+{"prompt": "The capital of Senegal is", "target": " Dakar", "relation": "capital"}
+{"prompt": "The capital of the U.S. state of Wisconsin is", "target": " Madison", "relation": "us_state_capital"}
+{"prompt": "The official language of South Korea is", "target": " Korean", "relation": "country_language"}
+{"prompt": "The chemical symbol for Gold is", "target": " Au", "relation": "element_symbol"}
+{"prompt": "The capital of Bahrain is", "target": " Manama", "relation": "capital"}
+{"prompt": "The city of Kolkata is located in", "target": " India", "relation": "city_country"}
+{"prompt": "The company Canon is headquartered in", "target": " Japan", "relation": "company_country"}
+{"prompt": "The surname of the author of The Trial is", "target": " Kafka", "relation": "author_surname"}
+{"prompt": "The currency used in Italy is the", "target": " euro", "relation": "country_currency"}
+{"prompt": "The capital of Netherlands is", "target": " Amsterdam", "relation": "capital"}
+{"prompt": "The chemical symbol for Manganese is", "target": " Mn", "relation": "element_symbol"}
+{"prompt": "The city of Casablanca is located in", "target": " Morocco", "relation": "city_country"}
+{"prompt": "The landmark Saint Basil's Cathedral is located in", "target": " Russia", "relation": "landmark_country"}
+{"prompt": "The capital of the U.S. state of Minnesota is", "target": " Saint Paul", "relation": "us_state_capital"}
+{"prompt": "The capital of Hungary is", "target": " Budapest", "relation": "capital"}
+{"prompt": "The surname of the author of The Metamorphosis is", "target": " Kafka", "relation": "author_surname"}
+{"prompt": "The city of Naples is located in", "target": " Italy", "relation": "city_country"}
+{"prompt": "The official language of Turkey is", "target": " Turkish", "relation": "country_language"}
+{"prompt": "The chemical symbol for Boron is", "target": " B", "relation": "element_symbol"}
+{"prompt": "The capital of Sudan is", "target": " Khartoum", "relation": "capital"}
+{"prompt": "The company Nintendo is headquartered in", "target": " Japan", "relation": "company_country"}
+{"prompt": "The city of Winnipeg is located in", "target": " Canada", "relation": "city_country"}
+{"prompt": "The landmark Iguazu Falls is located in", "target": " Argentina", "relation": "landmark_country"}
+{"prompt": "The capital of the U.S. state of Georgia is", "target": " Atlanta", "relation": "us_state_capital"}
+{"prompt": "The capital of Chile is", "target": " Santiago", "relation": "capital"}
+{"prompt": "The surname of the author of Brave New World is", "target": " Huxley", "relation": "author_surname"}
+{"prompt": "The chemical symbol for Lithium is", "target": " Li", "relation": "element_symbol"}
+{"prompt": "The city of Sochi is located in", "target": " Russia", "relation": "city_country"}
+{"prompt": "The currency used in Egypt is the", "target": " pound", "relation": "country_currency"}
+{"prompt": "The capital of Jamaica is", "target": " Kingston", "relation": "capital"}
+{"prompt": "The company Shopify is headquartered in", "target": " Canada", "relation": "company_country"}
+{"prompt": "The official language of Romania is", "target": " Romanian", "relation": "country_language"}
+{"prompt": "The city of Lyon is located in", "target": " France", "relation": "city_country"}
+{"prompt": "The chemical symbol for Neodymium is", "target": " Nd", "relation": "element_symbol"}
+{"prompt": "The capital of Kenya is", "target": " Nairobi", "relation": "capital"}
+{"prompt": "The capital of the U.S. state of Delaware is", "target": " Dover", "relation": "us_state_capital"}
+{"prompt": "The landmark the Taj Mahal is located in", "target": " India", "relation": "landmark_country"}
+{"prompt": "The surname of the author of Romeo and Juliet is", "target": " Shakespeare", "relation": "author_surname"}
+{"prompt": "The city of Chengdu is located in", "target": " China", "relation": "city_country"}
+{"prompt": "The capital of Peru is", "target": " Lima", "relation": "capital"}
+{"prompt": "The chemical symbol for Cadmium is", "target": " Cd", "relation": "element_symbol"}
+{"prompt": "The company Panasonic is headquartered in", "target": " Japan", "relation": "company_country"}
+{"prompt": "The city of Nice is located in", "target": " France", "relation": "city_country"}
+{"prompt": "The capital of Mozambique is", "target": " Maputo", "relation": "capital"}
+{"prompt": "The currency used in Sweden is the", "target": " krona", "relation": "country_currency"}
+{"prompt": "The capital of the U.S. state of Louisiana is", "target": " Baton Rouge", "relation": "us_state_capital"}
+{"prompt": "The surname of the author of The Great Gatsby is", "target": " Fitzgerald", "relation": "author_surname"}
+{"prompt": "The chemical symbol for Chlorine is", "target": " Cl", "relation": "element_symbol"}
+{"prompt": "The capital of Croatia is", "target": " Zagreb", "relation": "capital"}
+{"prompt": "The city of Jaipur is located in", "target": " India", "relation": "city_country"}
+{"prompt": "The landmark Hagia Sophia is located in", "target": " Turkey", "relation": "landmark_country"}
+{"prompt": "The official language of Hungary is", "target": " Hungarian", "relation": "country_language"}
+{"prompt": "The company Nokia is headquartered in", "target": " Finland", "relation": "company_country"}
+{"prompt": "The capital of Taiwan is", "target": " Taipei", "relation": "capital"}
+{"prompt": "The city of Fukuoka is located in", "target": " Japan", "relation": "city_country"}
+{"prompt": "The chemical symbol for Gallium is", "target": " Ga", "relation": "element_symbol"}
+{"prompt": "The capital of the U.S. state of Alaska is", "target": " Juneau", "relation": "us_state_capital"}
+{"prompt": "The capital of United States is", "target": " Washington", "relation": "capital"}
+{"prompt": "The surname of the author of Neuromancer is", "target": " Gibson", "relation": "author_surname"}
+{"prompt": "The city of Hyderabad is located in", "target": " India", "relation": "city_country"}
+{"prompt": "The landmark the Blue Lagoon is located in", "target": " Iceland", "relation": "landmark_country"}
+{"prompt": "The chemical symbol for Scandium is", "target": " Sc", "relation": "element_symbol"}
+{"prompt": "The capital of Spain is", "target": " Madrid", "relation": "capital"}
+{"prompt": "The company Roche is headquartered in", "target": " Switzerland", "relation": "company_country"}
+{"prompt": "The currency used in Germany is the", "target": " euro", "relation": "country_currency"}
+{"prompt": "The city of Munich is located in", "target": " Germany", "relation": "city_country"}
+{"prompt": "The official language of Argentina is", "target": " Spanish", "relation": "country_language"}
+{"prompt": "The capital of Saudi Arabia is", "target": " Riyadh", "relation": "capital"}
+{"prompt": "The capital of the U.S. state of Alabama is", "target": " Montgomery", "relation": "us_state_capital"}
+{"prompt": "The chemical symbol for Radium is", "target": " Ra", "relation": "element_symbol"}
+{"prompt": "The surname of the author of To Kill a Mockingbird is", "target": " Lee", "relation": "author_surname"}
+{"prompt": "The city of Fortaleza is located in", "target": " Brazil", "relation": "city_country"}
+{"prompt": "The capital of Afghanistan is", "target": " Kabul", "relation": "capital"}
+{"prompt": "The landmark Teotihuacan is located in", "target": " Mexico", "relation": "landmark_country"}
+{"prompt": "The company Novo Nordisk is headquartered in", "target": " Denmark", "relation": "company_country"}
+{"prompt": "The chemical symbol for Antimony is", "target": " Sb", "relation": "element_symbol"}
+{"prompt": "The city of Milan is located in", "target": " Italy", "relation": "city_country"}
+{"prompt": "The capital of Brazil is", "target": " Brasilia", "relation": "capital"}
+{"prompt": "The capital of the U.S. state of Michigan is", "target": " Lansing", "relation": "us_state_capital"}
+{"prompt": "The surname of the author of Great Expectations is", "target": " Dickens", "relation": "author_surname"}
+{"prompt": "The official language of Morocco is", "target": " Arabic", "relation": "country_language"}
+{"prompt": "The city of Antalya is located in", "target": " Turkey", "relation": "city_country"}
+{"prompt": "The capital of Libya is", "target": " Tripoli", "relation": "capital"}
+{"prompt": "The chemical symbol for Tin is", "target": " Sn", "relation": "element_symbol"}
+{"prompt": "The currency used in Vietnam is the", "target": " dong", "relation": "country_currency"}
+{"prompt": "The landmark Machu Picchu is located in", "target": " Peru", "relation": "landmark_country"}
+{"prompt": "The company Michelin is headquartered in", "target": " France", "relation": "company_country"}
+{"prompt": "The capital of Singapore is", "target": " Singapore", "relation": "capital"}
+{"prompt": "The city of Monterrey is located in", "target": " Mexico", "relation": "city_country"}
+{"prompt": "The capital of the U.S. state of Iowa is", "target": " Des Moines", "relation": "us_state_capital"}
+{"prompt": "The chemical symbol for Osmium is", "target": " Os", "relation": "element_symbol"}
+{"prompt": "The surname of the author of The Bell Jar is", "target": " Plath", "relation": "author_surname"}
+{"prompt": "The capital of Greece is", "target": " Athens", "relation": "capital"}
+{"prompt": "The city of Florence is located in", "target": " Italy", "relation": "city_country"}
+{"prompt": "The official language of Greece is", "target": " Greek", "relation": "country_language"}
+{"prompt": "The landmark the CN Tower is located in", "target": " Canada", "relation": "landmark_country"}
+{"prompt": "The chemical symbol for Copper is", "target": " Cu", "relation": "element_symbol"}
+{"prompt": "The capital of Angola is", "target": " Luanda", "relation": "capital"}
+{"prompt": "The company Qantas is headquartered in", "target": " Australia", "relation": "company_country"}
+{"prompt": "The city of Sao Paulo is located in", "target": " Brazil", "relation": "city_country"}
+{"prompt": "The capital of the U.S. state of California is", "target": " Sacramento", "relation": "us_state_capital"}
+{"prompt": "The surname of the author of Jurassic Park is", "target": " Crichton", "relation": "author_surname"}
+{"prompt": "The capital of Costa Rica is", "target": " San Jose", "relation": "capital"}
+{"prompt": "The chemical symbol for Samarium is", "target": " Sm", "relation": "element_symbol"}
+{"prompt": "The currency used in Switzerland is the", "target": " franc", "relation": "country_currency"}
+{"prompt": "The city of Bilbao is located in", "target": " Spain", "relation": "city_country"}
+{"prompt": "The landmark the Petronas Towers is located in", "target": " Malaysia", "relation": "landmark_country"}
+{"prompt": "The capital of Uganda is", "target": " Kampala", "relation": "capital"}
+{"prompt": "The official language of Denmark is", "target": " Danish", "relation": "country_language"}
+{"prompt": "The company Huawei is headquartered in", "target": " China", "relation": "company_country"}
+{"prompt": "The city of Bordeaux is located in", "target": " France", "relation": "city_country"}
+{"prompt": "The chemical symbol for Strontium is", "target": " Sr", "relation": "element_symbol"}
+{"prompt": "The capital of Cyprus is", "target": " Nicosia", "relation": "capital"}
+{"prompt": "The surname of the author of Macbeth is", "target": " Shakespeare", "relation": "author_surname"}
+{"prompt": "The capital of the U.S. state of Texas is", "target": " Austin", "relation": "us_state_capital"}
+{"prompt": "The city of Krakow is located in", "target": " Poland", "relation": "city_country"}
+{"prompt": "The landmark the Sydney Opera House is located in", "target": " Australia", "relation": "landmark_country"}
+{"prompt": "The capital of Romania is", "target": " Bucharest", "relation": "capital"}
+{"prompt": "The chemical symbol for Beryllium is", "target": " Be", "relation": "element_symbol"}
+{"prompt": "The currency used in Turkey is the", "target": " lira", "relation": "country_currency"}
+{"prompt": "The city of Calgary is located in", "target": " Canada", "relation": "city_country"}
+{"prompt": "The company ByteDance is headquartered in", "target": " China", "relation": "company_country"}
+{"prompt": "The capital of Armenia is", "target": " Yerevan", "relation": "capital"}
+{"prompt": "The surname of the author of The Lord of the Rings is", "target": " Tolkien", "relation": "author_surname"}
+{"prompt": "The capital of the U.S. state of South Dakota is", "target": " Pierre", "relation": "us_state_capital"}
+{"prompt": "The chemical symbol for Arsenic is", "target": " As", "relation": "element_symbol"}
+{"prompt": "The official language of Iran is", "target": " Persian", "relation": "country_language"}
+{"prompt": "The city of Basel is located in", "target": " Switzerland", "relation": "city_country"}
+{"prompt": "The capital of Uruguay is", "target": " Montevideo", "relation": "capital"}
+{"prompt": "The landmark Banff National Park is located in", "target": " Canada", "relation": "landmark_country"}
+{"prompt": "The surname of the author of The Brothers Karamazov is", "target": " Dostoevsky", "relation": "author_surname"}
+{"prompt": "The city of Cologne is located in", "target": " Germany", "relation": "city_country"}
+{"prompt": "The capital of Syria is", "target": " Damascus", "relation": "capital"}
+{"prompt": "The chemical symbol for Iron is", "target": " Fe", "relation": "element_symbol"}
+{"prompt": "The company Ferrari is headquartered in", "target": " Italy", "relation": "company_country"}
+{"prompt": "The capital of the U.S. state of Arkansas is", "target": " Little Rock", "relation": "us_state_capital"}
+{"prompt": "The city of Geneva is located in", "target": " Switzerland", "relation": "city_country"}
+{"prompt": "The capital of Finland is", "target": " Helsinki", "relation": "capital"}
+{"prompt": "The currency used in South Africa is the", "target": " rand", "relation": "country_currency"}
+{"prompt": "The surname of the author of Beloved is", "target": " Morrison", "relation": "author_surname"}
+{"prompt": "The chemical symbol for Nitrogen is", "target": " N", "relation": "element_symbol"}
+{"prompt": "The landmark Fushimi Inari Shrine is located in", "target": " Japan", "relation": "landmark_country"}
+{"prompt": "The capital of Malaysia is", "target": " Kuala Lumpur", "relation": "capital"}
+{"prompt": "The city of Izmir is located in", "target": " Turkey", "relation": "city_country"}
+{"prompt": "The official language of Serbia is", "target": " Serbian", "relation": "country_language"}
+{"prompt": "The company LVMH is headquartered in", "target": " France", "relation": "company_country"}
+{"prompt": "The capital of the U.S. state of Idaho is", "target": " Boise", "relation": "us_state_capital"}
+{"prompt": "The chemical symbol for Fluorine is", "target": " F", "relation": "element_symbol"}
+{"prompt": "The capital of Lithuania is", "target": " Vilnius", "relation": "capital"}
+{"prompt": "The city of Sydney is located in", "target": " Australia", "relation": "city_country"}
+{"prompt": "The surname of the author of 1984 is", "target": " Orwell", "relation": "author_surname"}
+{"prompt": "The landmark the Parthenon is located in", "target": " Greece", "relation": "landmark_country"}
+{"prompt": "The capital of Serbia is", "target": " Belgrade", "relation": "capital"}
+{"prompt": "The chemical symbol for Yttrium is", "target": " Y", "relation": "element_symbol"}
+{"prompt": "The city of Strasbourg is located in", "target": " France", "relation": "city_country"}
+{"prompt": "The company Samsung is headquartered in", "target": " South Korea", "relation": "company_country"}
+{"prompt": "The capital of the U.S. state of Montana is", "target": " Helena", "relation": "us_state_capital"}
+{"prompt": "The capital of Iran is", "target": " Tehran", "relation": "capital"}
+{"prompt": "The currency used in Japan is the", "target": " yen", "relation": "country_currency"}
+{"prompt": "The official language of Norway is", "target": " Norwegian", "relation": "country_language"}
+{"prompt": "The city of Vancouver is located in", "target": " Canada", "relation": "city_country"}
+{"prompt": "The chemical symbol for Potassium is", "target": " K", "relation": "element_symbol"}
+{"prompt": "The surname of the author of Catch-22 is", "target": " Heller", "relation": "author_surname"}
+{"prompt": "The capital of Nicaragua is", "target": " Managua", "relation": "capital"}
+{"prompt": "The landmark Petra is located in", "target": " Jordan", "relation": "landmark_country"}
+{"prompt": "The city of Hamburg is located in", "target": " Germany", "relation": "city_country"}
+{"prompt": "The company Siemens is headquartered in", "target": " Germany", "relation": "company_country"}
+{"prompt": "The capital of Slovakia is", "target": " Bratislava", "relation": "capital"}
+{"prompt": "The chemical symbol for Niobium is", "target": " Nb", "relation": "element_symbol"}
+{"prompt": "The capital of the U.S. state of Florida is", "target": " Tallahassee", "relation": "us_state_capital"}
+{"prompt": "The city of Guangzhou is located in", "target": " China", "relation": "city_country"}
+{"prompt": "The surname of the author of Slaughterhouse-Five is", "target": " Vonnegut", "relation": "author_surname"}
+{"prompt": "The capital of Ghana is", "target": " Accra", "relation": "capital"}
+{"prompt": "The official language of Germany is", "target": " German", "relation": "country_language"}
+{"prompt": "The chemical symbol for Iodine is", "target": " I", "relation": "element_symbol"}
+{"prompt": "The city of Antwerp is located in", "target": " Belgium", "relation": "city_country"}
+{"prompt": "The landmark Neuschwanstein Castle is located in", "target": " Germany", "relation": "landmark_country"}
+{"prompt": "The capital of Estonia is", "target": " Tallinn", "relation": "capital"}
+{"prompt": "The currency used in Denmark is the", "target": " krone", "relation": "country_currency"}
+{"prompt": "The company LG Electronics is headquartered in", "target": " South Korea", "relation": "company_country"}
+{"prompt": "The capital of the U.S. state of Pennsylvania is", "target": " Harrisburg", "relation": "us_state_capital"}
+{"prompt": "The city of Alexandria is located in", "target": " Egypt", "relation": "city_country"}
+{"prompt": "The chemical symbol for Plutonium is", "target": " Pu", "relation": "element_symbol"}
+{"prompt": "The capital of Egypt is", "target": " Cairo", "relation": "capital"}
+{"prompt": "The surname of the author of One Hundred Years of Solitude is", "target": " Marquez", "relation": "author_surname"}
+{"prompt": "The official language of Mexico is", "target": " Spanish", "relation": "country_language"}
+{"prompt": "The landmark the Eiffel Tower is located in", "target": " France", "relation": "landmark_country"}
+{"prompt": "The city of Bengaluru is located in", "target": " India", "relation": "city_country"}
+{"prompt": "The capital of Vietnam is", "target": " Hanoi", "relation": "capital"}
+{"prompt": "The chemical symbol for Argon is", "target": " Ar", "relation": "element_symbol"}
+{"prompt": "The capital of the U.S. state of South Carolina is", "target": " Columbia", "relation": "us_state_capital"}
+{"prompt": "The company Lufthansa is headquartered in", "target": " Germany", "relation": "company_country"}
+{"prompt": "The city of Aarhus is located in", "target": " Denmark", "relation": "city_country"}
+{"prompt": "The capital of Pakistan is", "target": " Islamabad", "relation": "capital"}
+{"prompt": "The surname of the author of The Da Vinci Code is", "target": " Brown", "relation": "author_surname"}
+{"prompt": "The chemical symbol for Oxygen is", "target": " O", "relation": "element_symbol"}
+{"prompt": "The currency used in France is the", "target": " euro", "relation": "country_currency"}
+{"prompt": "The city of Toronto is located in", "target": " Canada", "relation": "city_country"}
+{"prompt": "The capital of Azerbaijan is", "target": " Baku", "relation": "capital"}
+{"prompt": "The landmark Christ the Redeemer is located in", "target": " Brazil", "relation": "landmark_country"}
+{"prompt": "The official language of Croatia is", "target": " Croatian", "relation": "country_language"}
+{"prompt": "The capital of the U.S. state of Kansas is", "target": " Topeka", "relation": "us_state_capital"}
+{"prompt": "The chemical symbol for Thallium is", "target": " Tl", "relation": "element_symbol"}
+{"prompt": "The capital of Rwanda is", "target": " Kigali", "relation": "capital"}
+{"prompt": "The city of Montreal is located in", "target": " Canada", "relation": "city_country"}
+{"prompt": "The surname of the author of War and Peace is", "target": " Tolstoy", "relation": "author_surname"}
+{"prompt": "The company Hyundai is headquartered in", "target": " South Korea", "relation": "company_country"}
+{"prompt": "The landmark the Trevi Fountain is located in", "target": " Italy", "relation": "landmark_country"}
+{"prompt": "The capital of Australia is", "target": " Canberra", "relation": "capital"}
+{"prompt": "The city of Rio de Janeiro is located in", "target": " Brazil", "relation": "city_country"}
+{"prompt": "The chemical symbol for Xenon is", "target": " Xe", "relation": "element_symbol"}
+{"prompt": "The capital of the U.S. state of Wyoming is", "target": " Cheyenne", "relation": "us_state_capital"}
+{"prompt": "The capital of Canada is", "target": " Ottawa", "relation": "capital"}
+{"prompt": "The currency used in Australia is the", "target": " dollar", "relation": "country_currency"}
+{"prompt": "The city of Merida is located in", "target": " Mexico", "relation": "city_country"}
+{"prompt": "The surname of the author of Les Miserables is", "target": " Hugo", "relation": "author_surname"}
+{"prompt": "The official language of Japan is", "target": " Japanese", "relation": "country_language"}
+{"prompt": "The capital of India is", "target": " New Delhi", "relation": "capital"}
+{"prompt": "The chemical symbol for Francium is", "target": " Fr", "relation": "element_symbol"}
+{"prompt": "The company Volkswagen is headquartered in", "target": " Germany", "relation": "company_country"}
+{"prompt": "The landmark the Leaning Tower of Pisa is located in", "target": " Italy", "relation": "landmark_country"}
+{"prompt": "The city of Puebla is located in", "target": " Mexico", "relation": "city_country"}
+{"prompt": "The capital of the U.S. state of Nebraska is", "target": " Lincoln", "relation": "us_state_capital"}
+{"prompt": "The capital of Mexico is", "target": " Mexico City", "relation": "capital"}
+{"prompt": "The chemical symbol for Rhodium is", "target": " Rh", "relation": "element_symbol"}
+{"prompt": "The surname of the author of Crime and Punishment is", "target": " Dostoevsky", "relation": "author_surname"}
+{"prompt": "The city of Recife is located in", "target": " Brazil", "relation": "city_country"}
+{"prompt": "The capital of Denmark is", "target": " Copenhagen", "relation": "capital"}
+{"prompt": "The company Renault is headquartered in", "target": " France", "relation": "company_country"}
+{"prompt": "The currency used in Hungary is the", "target": " forint", "relation": "country_currency"}
+{"prompt": "The chemical symbol for Platinum is", "target": " Pt", "relation": "element_symbol"}
+{"prompt": "The city of Hobart is located in", "target": " Australia", "relation": "city_country"}
+{"prompt": "The capital of Iceland is", "target": " Reykjavik", "relation": "capital"}
+{"prompt": "The landmark the Alhambra is located in", "target": " Spain", "relation": "landmark_country"}
+{"prompt": "The official language of Saudi Arabia is", "target": " Arabic", "relation": "country_language"}
+{"prompt": "The capital of the U.S. state of Indiana is", "target": " Indianapolis", "relation": "us_state_capital"}
+{"prompt": "The surname of the author of Anna Karenina is", "target": " Tolstoy", "relation": "author_surname"}
+{"prompt": "The city of Malaga is located in", "target": " Spain", "relation": "city_country"}
+{"prompt": "The capital of Italy is", "target": " Rome", "relation": "capital"}
+{"prompt": "The chemical symbol for Indium is", "target": " In", "relation": "element_symbol"}
+{"prompt": "The company BMW is headquartered in", "target": " Germany", "relation": "company_country"}
+{"prompt": "The landmark the Red Fort is located in", "target": " India", "relation": "landmark_country"}
+{"prompt": "The city of Malmo is located in", "target": " Sweden", "relation": "city_country"}
+{"prompt": "The capital of Iraq is", "target": " Baghdad", "relation": "capital"}
+{"prompt": "The capital of the U.S. state of Colorado is", "target": " Denver", "relation": "us_state_capital"}
+{"prompt": "The chemical symbol for Sodium is", "target": " Na", "relation": "element_symbol"}
+{"prompt": "The surname of the author of The Catcher in the Rye is", "target": " Salinger", "relation": "author_surname"}
+{"prompt": "The city of Nagoya is located in", "target": " Japan", "relation": "city_country"}
+{"prompt": "The capital of Turkey is", "target": " Ankara", "relation": "capital"}
+{"prompt": "The currency used in South Korea is the", "target": " won", "relation": "country_currency"}
+{"prompt": "The official language of France is", "target": " French", "relation": "country_language"}
+{"prompt": "The company IKEA is headquartered in", "target": " Sweden", "relation": "company_country"}
+{"prompt": "The chemical symbol for Polonium is", "target": " Po", "relation": "element_symbol"}
+{"prompt": "The capital of Belarus is", "target": " Minsk", "relation": "capital"}
+{"prompt": "The city of Sapporo is located in", "target": " Japan", "relation": "city_country"}
+{"prompt": "The landmark the Great Pyramid of Giza is located in", "target": " Egypt", "relation": "landmark_country"}
+{"prompt": "The capital of the U.S. state of Oregon is", "target": " Salem", "relation": "us_state_capital"}
+{"prompt": "The surname of the author of Foundation is", "target": " Asimov", "relation": "author_surname"}
+{"prompt": "The capital of Cameroon is", "target": " Yaounde", "relation": "capital"}
+{"prompt": "The city of Salvador is located in", "target": " Brazil", "relation": "city_country"}
+{"prompt": "The chemical symbol for Helium is", "target": " He", "relation": "element_symbol"}
+{"prompt": "The company Volvo is headquartered in", "target": " Sweden", "relation": "company_country"}
+{"prompt": "The capital of Nepal is", "target": " Kathmandu", "relation": "capital"}
+{"prompt": "The official language of Spain is", "target": " Spanish", "relation": "country_language"}
+{"prompt": "The city of Vladivostok is located in", "target": " Russia", "relation": "city_country"}
+{"prompt": "The landmark Himeji Castle is located in", "target": " Japan", "relation": "landmark_country"}
+{"prompt": "The capital of the U.S. state of Ohio is", "target": " Columbus", "relation": "us_state_capital"}
+{"prompt": "The capital of Ecuador is", "target": " Quito", "relation": "capital"}
+{"prompt": "The chemical symbol for Magnesium is", "target": " Mg", "relation": "element_symbol"}
+{"prompt": "The surname of the author of The Shining is", "target": " King", "relation": "author_surname"}
+{"prompt": "The currency used in Poland is the", "target": " zloty", "relation": "country_currency"}
+{"prompt": "The city of Venice is located in", "target": " Italy", "relation": "city_country"}
+{"prompt": "The capital of Cambodia is", "target": " Phnom Penh", "relation": "capital"}
+{"prompt": "The company L'Oreal is headquartered in", "target": " France", "relation": "company_country"}
+{"prompt": "The chemical symbol for Ruthenium is", "target": " Ru", "relation": "element_symbol"}
+{"prompt": "The city of Kyoto is located in", "target": " Japan", "relation": "city_country"}
+{"prompt": "The capital of Poland is", "target": " Warsaw", "relation": "capital"}
+{"prompt": "The capital of the U.S. state of West Virginia is", "target": " Charleston", "relation": "us_state_capital"}
+{"prompt": "The surname of the author of The Count of Monte Cristo is", "target": " Dumas", "relation": "author_surname"}
+{"prompt": "The landmark Cappadocia is located in", "target": " Turkey", "relation": "landmark_country"}
+{"prompt": "The official language of Thailand is", "target": " Thai", "relation": "country_language"}
+{"prompt": "The capital of Oman is", "target": " Muscat", "relation": "capital"}
+{"prompt": "The city of Shanghai is located in", "target": " China", "relation": "city_country"}
+{"prompt": "The chemical symbol for Tellurium is", "target": " Te", "relation": "element_symbol"}
+{"prompt": "The company Spotify is headquartered in", "target": " Sweden", "relation": "company_country"}
+{"prompt": "The currency used in New Zealand is the", "target": " dollar", "relation": "country_currency"}
+{"prompt": "The capital of Sweden is", "target": " Stockholm", "relation": "capital"}
+{"prompt": "The city of Marseille is located in", "target": " France", "relation": "city_country"}
+{"prompt": "The capital of the U.S. state of Utah is", "target": " Salt Lake City", "relation": "us_state_capital"}
+{"prompt": "The surname of the author of Heart of Darkness is", "target": " Conrad", "relation": "author_surname"}
+{"prompt": "The chemical symbol for Bromine is", "target": " Br", "relation": "element_symbol"}
+{"prompt": "The capital of Yemen is", "target": " Sanaa", "relation": "capital"}
+{"prompt": "The landmark Chichen Itza is located in", "target": " Mexico", "relation": "landmark_country"}
+{"prompt": "The city of Saint Petersburg is located in", "target": " Russia", "relation": "city_country"}
+{"prompt": "The company Kia is headquartered in", "target": " South Korea", "relation": "company_country"}
+{"prompt": "The capital of Switzerland is", "target": " Bern", "relation": "capital"}
+{"prompt": "The official language of Portugal is", "target": " Portuguese", "relation": "country_language"}
+{"prompt": "The chemical symbol for Cobalt is", "target": " Co", "relation": "element_symbol"}
+{"prompt": "The city of Marrakech is located in", "target": " Morocco", "relation": "city_country"}
+{"prompt": "The surname of the author of Frankenstein is", "target": " Shelley", "relation": "author_surname"}
+{"prompt": "The capital of Kuwait is", "target": " Kuwait City", "relation": "capital"}
+{"prompt": "The capital of the U.S. state of New Hampshire is", "target": " Concord", "relation": "us_state_capital"}
+{"prompt": "The currency used in Malaysia is the", "target": " ringgit", "relation": "country_currency"}
+{"prompt": "The landmark Victoria Falls is located in", "target": " Zimbabwe", "relation": "landmark_country"}
+{"prompt": "The city of Shenzhen is located in", "target": " China", "relation": "city_country"}
+{"prompt": "The chemical symbol for Titanium is", "target": " Ti", "relation": "element_symbol"}
+{"prompt": "The capital of Qatar is", "target": " Doha", "relation": "capital"}
+{"prompt": "The company Bosch is headquartered in", "target": " Germany", "relation": "company_country"}
+{"prompt": "The surname of the author of Lolita is", "target": " Nabokov", "relation": "author_surname"}
+{"prompt": "The city of Hangzhou is located in", "target": " China", "relation": "city_country"}
+{"prompt": "The capital of Indonesia is", "target": " Jakarta", "relation": "capital"}
+{"prompt": "The capital of the U.S. state of Connecticut is", "target": " Hartford", "relation": "us_state_capital"}
+{"prompt": "The chemical symbol for Bismuth is", "target": " Bi", "relation": "element_symbol"}
+{"prompt": "The official language of Russia is", "target": " Russian", "relation": "country_language"}
+{"prompt": "The city of Gothenburg is located in", "target": " Sweden", "relation": "city_country"}
+{"prompt": "The capital of Czechia is", "target": " Prague", "relation": "capital"}
+{"prompt": "The landmark Angkor Wat is located in", "target": " Cambodia", "relation": "landmark_country"}
+{"prompt": "The surname of the author of Don Quixote is", "target": " Cervantes", "relation": "author_surname"}
+{"prompt": "The chemical symbol for Zinc is", "target": " Zn", "relation": "element_symbol"}
+{"prompt": "The company Novartis is headquartered in", "target": " Switzerland", "relation": "company_country"}
+{"prompt": "The capital of China is", "target": " Beijing", "relation": "capital"}
+{"prompt": "The city of Perth is located in", "target": " Australia", "relation": "city_country"}
+{"prompt": "The currency used in United States is the", "target": " dollar", "relation": "country_currency"}
+{"prompt": "The capital of the U.S. state of Washington is", "target": " Olympia", "relation": "us_state_capital"}
+{"prompt": "The chemical symbol for Lead is", "target": " Pb", "relation": "element_symbol"}
+{"prompt": "The capital of United Kingdom is", "target": " London", "relation": "capital"}
+{"prompt": "The city of Thessaloniki is located in", "target": " Greece", "relation": "city_country"}
+{"prompt": "The surname of the author of Hamlet is", "target": " Shakespeare", "relation": "author_surname"}
+{"prompt": "The landmark Uluru is located in", "target": " Australia", "relation": "landmark_country"}
+{"prompt": "The official language of Vietnam is", "target": " Vietnamese", "relation": "country_language"}
+{"prompt": "The capital of Fiji is", "target": " Suva", "relation": "capital"}
+{"prompt": "The chemical symbol for Carbon is", "target": " C", "relation": "element_symbol"}
+{"prompt": "The city of Valencia is located in", "target": " Spain", "relation": "city_country"}
+{"prompt": "The company Ericsson is headquartered in", "target": " Sweden", "relation": "company_country"}
+{"prompt": "The capital of the U.S. state of Massachusetts is", "target": " Boston", "relation": "us_state_capital"}
+{"prompt": "The capital of Japan is", "target": " Tokyo", "relation": "capital"}
+{"prompt": "The surname of the author of A Tale of Two Cities is", "target": " Dickens", "relation": "author_surname"}
+{"prompt": "The city of Nanjing is located in", "target": " China", "relation": "city_country"}
+{"prompt": "The chemical symbol for Hydrogen is", "target": " H", "relation": "element_symbol"}
+{"prompt": "The currency used in Spain is the", "target": " euro", "relation": "country_currency"}
+{"prompt": "The capital of Ukraine is", "target": " Kyiv", "relation": "capital"}
+{"prompt": "The landmark Borobudur is located in", "target": " Indonesia", "relation": "landmark_country"}
+{"prompt": "The city of Stuttgart is located in", "target": " Germany", "relation": "city_country"}
+{"prompt": "The official language of Bulgaria is", "target": " Bulgarian", "relation": "country_language"}
+{"prompt": "The company Adidas is headquartered in", "target": " Germany", "relation": "company_country"}
+{"prompt": "The capital of Portugal is", "target": " Lisbon", "relation": "capital"}
+{"prompt": "The chemical symbol for Phosphorus is", "target": " P", "relation": "element_symbol"}
+{"prompt": "The capital of the U.S. state of Maine is", "target": " Augusta", "relation": "us_state_capital"}
+{"prompt": "The surname of the author of Wuthering Heights is", "target": " Bronte", "relation": "author_surname"}
+{"prompt": "The city of Melbourne is located in", "target": " Australia", "relation": "city_country"}
+{"prompt": "The capital of Bangladesh is", "target": " Dhaka", "relation": "capital"}
+{"prompt": "The landmark the Great Wall is located in", "target": " China", "relation": "landmark_country"}
+{"prompt": "The chemical symbol for Silicon is", "target": " Si", "relation": "element_symbol"}
+{"prompt": "The city of Tijuana is located in", "target": " Mexico", "relation": "city_country"}
+{"prompt": "The capital of Belgium is", "target": " Brussels", "relation": "capital"}
+{"prompt": "The company Toyota is headquartered in", "target": " Japan", "relation": "company_country"}
+{"prompt": "The capital of the U.S. state of Arizona is", "target": " Phoenix", "relation": "us_state_capital"}
+{"prompt": "The surname of the author of Jane Eyre is", "target": " Bronte", "relation": "author_surname"}
+{"prompt": "The currency used in Mexico is the", "target": " peso", "relation": "country_currency"}
+{"prompt": "The capital of Norway is", "target": " Oslo", "relation": "capital"}
+{"prompt": "The city of Zurich is located in", "target": " Switzerland", "relation": "city_country"}
+{"prompt": "The chemical symbol for Barium is", "target": " Ba", "relation": "element_symbol"}
+{"prompt": "The official language of Colombia is", "target": " Spanish", "relation": "country_language"}
+{"prompt": "The landmark the Matterhorn is located in", "target": " Switzerland", "relation": "landmark_country"}
+{"prompt": "The capital of Nigeria is", "target": " Abuja", "relation": "capital"}
+{"prompt": "The city of Turin is located in", "target": " Italy", "relation": "city_country"}
+{"prompt": "The company Honda is headquartered in", "target": " Japan", "relation": "company_country"}
+{"prompt": "The chemical symbol for Aluminum is", "target": " Al", "relation": "element_symbol"}
+{"prompt": "The capital of the U.S. state of Oklahoma is", "target": " Oklahoma City", "relation": "us_state_capital"}
+{"prompt": "The capital of France is", "target": " Paris", "relation": "capital"}
+{"prompt": "The surname of the author of Oliver Twist is", "target": " Dickens", "relation": "author_surname"}
+{"prompt": "The city of Poznan is located in", "target": " Poland", "relation": "city_country"}
+{"prompt": "The landmark the Brandenburg Gate is located in", "target": " Germany", "relation": "landmark_country"}
+{"prompt": "The capital of South Korea is", "target": " Seoul", "relation": "capital"}
+{"prompt": "The chemical symbol for Krypton is", "target": " Kr", "relation": "element_symbol"}
+{"prompt": "The official language of Poland is", "target": " Polish", "relation": "country_language"}
+{"prompt": "The city of Guadalajara is located in", "target": " Mexico", "relation": "city_country"}
+{"prompt": "The currency used in Brazil is the", "target": " real", "relation": "country_currency"}
+{"prompt": "The capital of Slovenia is", "target": " Ljubljana", "relation": "capital"}
+{"prompt": "The company Gucci is headquartered in", "target": " Italy", "relation": "company_country"}
+{"prompt": "The capital of the U.S. state of Nevada is", "target": " Carson City", "relation": "us_state_capital"}
+{"prompt": "The surname of the author of The Stranger is", "target": " Camus", "relation": "author_surname"}
+{"prompt": "The chemical symbol for Sulfur is", "target": " S", "relation": "element_symbol"}
+{"prompt": "The city of Toulouse is located in", "target": " France", "relation": "city_country"}
+{"prompt": "The capital of Guatemala is", "target": " Guatemala City", "relation": "capital"}
+{"prompt": "The landmark the Louvre Museum is located in", "target": " France", "relation": "landmark_country"}
+{"prompt": "The official language of Chile is", "target": " Spanish", "relation": "country_language"}
+{"prompt": "The city of Chiang Mai is located in", "target": " Thailand", "relation": "city_country"}
+{"prompt": "The capital of New Zealand is", "target": " Wellington", "relation": "capital"}
+{"prompt": "The chemical symbol for Cerium is", "target": " Ce", "relation": "element_symbol"}
+{"prompt": "The surname of the author of The Hobbit is", "target": " Tolkien", "relation": "author_surname"}
+{"prompt": "The capital of the U.S. state of Virginia is", "target": " Richmond", "relation": "us_state_capital"}
+{"prompt": "The company Maersk is headquartered in", "target": " Denmark", "relation": "company_country"}
+{"prompt": "The capital of Albania is", "target": " Tirana", "relation": "capital"}
+{"prompt": "The city of Bologna is located in", "target": " Italy", "relation": "city_country"}
+{"prompt": "The currency used in United Kingdom is the", "target": " pound", "relation": "country_currency"}
+{"prompt": "The chemical symbol for Tungsten is", "target": " W", "relation": "element_symbol"}
+{"prompt": "The landmark the Acropolis is located in", "target": " Greece", "relation": "landmark_country"}
+{"prompt": "The capital of Mongolia is", "target": " Ulaanbaatar", "relation": "capital"}
+{"prompt": "The city of Cancun is located in", "target": " Mexico", "relation": "city_country"}
+{"prompt": "The surname of the author of Dune is", "target": " Herbert", "relation": "author_surname"}
+{"prompt": "The official language of Sweden is", "target": " Swedish", "relation": "country_language"}
+{"prompt": "The capital of the U.S. state of North Carolina is", "target": " Raleigh", "relation": "us_state_capital"}
+{"prompt": "The capital of Kazakhstan is", "target": " Astana", "relation": "capital"}
+{"prompt": "The chemical symbol for Mercury is", "target": " Hg", "relation": "element_symbol"}
+{"prompt": "The company Alibaba is headquartered in", "target": " China", "relation": "company_country"}
+{"prompt": "The city of Gdansk is located in", "target": " Poland", "relation": "city_country"}
+{"prompt": "The landmark Gyeongbokgung Palace is located in", "target": " South Korea", "relation": "landmark_country"}
+{"prompt": "The capital of Namibia is", "target": " Windhoek", "relation": "capital"}
+{"prompt": "The surname of the author of Adventures of Huckleberry Finn is", "target": " Twain", "relation": "author_surname"}
+{"prompt": "The chemical symbol for Molybdenum is", "target": " Mo", "relation": "element_symbol"}
+{"prompt": "The city of Wroclaw is located in", "target": " Poland", "relation": "city_country"}
+{"prompt": "The currency used in Philippines is the", "target": " peso", "relation": "country_currency"}
+{"prompt": "The capital of Paraguay is", "target": " Asuncion", "relation": "capital"}
+{"prompt": "The capital of the U.S. state of New Jersey is", "target": " Trenton", "relation": "us_state_capital"}
+{"prompt": "The official language of Italy is", "target": " Italian", "relation": "country_language"}
+{"prompt": "The city of Auckland is located in", "target": " New Zealand", "relation": "city_country"}
+{"prompt": "The chemical symbol for Neptunium is", "target": " Np", "relation": "element_symbol"}
